@@ -1,14 +1,14 @@
-'use client';
+'use client'; // Add this for client-only
 
-import React, { createContext } from 'react';
-import i18n from 'i18next';
+import { createContext, useContext, useEffect, useCallback } from 'react';
+import * as i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 const resources = {
   en: {
     translation: {
-      hero: { title: "Beat the Vulture", subtitle: "Your OXXO receipts are now your credit history", cta: "Join the waitlist – It’s free" },
+      hero: { title: "Beat the Vulture", subtitle: "Your OXXO receipts are now your credit history", cta: "Join the waitlist – It's free" },
       features: { title: "Why thousands are already scanning", f1: "Private · Zero-knowledge", f2: "100% free forever", f3: "Works with any CFDI receipt" },
       how: { title: "From receipt to credit in 3 steps", step1: "Scan any receipt", step2: "We create your private proof", step3: "Share only what you want" },
       cta: { title: "Be the first in Mexico", subtitle: "Launch: February 2026", placeholder: "Your phone or email", button: "I want in" }
@@ -24,29 +24,18 @@ const resources = {
   }
 };
 
-// Initialize i18n on the client only once
-if (!i18n.isInitialized) {
-  i18n
-    .use(LanguageDetector)
-    .use(initReactI18next)
-    .init({
-      resources,
-      fallbackLng: 'es',
-      interpolation: { escapeValue: false },
-      react: { useSuspense: false }
-    });
-}
-
-type LanguageContextValue = {
-  changeLanguage: (lng: string) => Promise<void>;
-};
-
-export const LanguageContext = createContext<LanguageContextValue>({
-  changeLanguage: async () => {}
+i18n.use(LanguageDetector).use(initReactI18next).init({ 
+  resources, 
+  fallbackLng: 'es', 
+  interpolation: { escapeValue: false } 
 });
 
+const LanguageContext = createContext<any>(null);
+
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
-  const changeLanguage = (lng: string) => i18n.changeLanguage(lng);
+  const changeLanguage = useCallback(async (lng: string) => {
+    await i18n.changeLanguage(lng);
+  }, []);
 
   return (
     <LanguageContext.Provider value={{ changeLanguage }}>
@@ -55,9 +44,8 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   );
 };
 
-// Small custom hook that mirrors the API you used in the app
 export const useTranslation = () => {
-  const t = i18n.t.bind(i18n) as (key: string | string[], options?: any) => string;
-  const changeLanguage = (lng: string) => i18n.changeLanguage(lng);
-  return { t, changeLanguage, i18n };
+  const context = useContext(LanguageContext);
+  const t = useCallback((key: string) => i18n.t(key), []);
+  return { t, changeLanguage: context.changeLanguage, i18n };
 };
