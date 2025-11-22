@@ -1,36 +1,27 @@
-'use client'; // Add this for client-only
+'use client';
 
-import { createContext, useContext, useEffect, useCallback } from 'react';
-import * as i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
+import { createContext, useContext, useCallback } from 'react';
+import i18n from 'i18next';
+import { initReactI18next, useTranslation as useTranslationBase } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 const resources = {
-  en: {
-    translation: {
-      hero: { title: "Beat the Vulture", subtitle: "Your OXXO receipts are now your credit history", cta: "Join the waitlist – It's free" },
-      features: { title: "Why thousands are already scanning", f1: "Private · Zero-knowledge", f2: "100% free forever", f3: "Works with any CFDI receipt" },
-      how: { title: "From receipt to credit in 3 steps", step1: "Scan any receipt", step2: "We create your private proof", step3: "Share only what you want" },
-      cta: { title: "Be the first in Mexico", subtitle: "Launch: February 2026", placeholder: "Your phone or email", button: "I want in" }
-    }
-  },
-  es: {
-    translation: {
-      hero: { title: "Vencer al Buitre", subtitle: "Tus recibos de OXXO ahora son tu historial crediticio", cta: "Apúntate a la lista – es gratis" },
-      features: { title: "Por eso miles ya están escaneando", f1: "Privado · Cero conocimiento", f2: "100% gratis para siempre", f3: "Funciona con cualquier recibo CFDI" },
-      how: { title: "Del recibo al crédito en 3 pasos", step1: "Escanea cualquier recibo", step2: "Creamos tu prueba privada", step3: "Comparte solo lo que quieras" },
-      cta: { title: "Sé de los primeros en México", subtitle: "Lanzamos febrero 2026", placeholder: "Tu celular o correo", button: "¡Yo quiero!" }
-    }
-  }
+  en: { translation: { /* tus textos en inglés aquí */ } },
+  es: { translation: { /* tus textos en español aquí */ } }
 };
 
-i18n.use(LanguageDetector).use(initReactI18next).init({ 
-  resources, 
-  fallbackLng: 'es', 
-  interpolation: { escapeValue: false } 
-});
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources,
+    fallbackLng: 'es',
+    interpolation: { escapeValue: false }
+  });
 
-const LanguageContext = createContext<any>(null);
+const LanguageContext = createContext<{ changeLanguage: (lng: string) => Promise<void> }>({
+  changeLanguage: async () => {}
+});
 
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   const changeLanguage = useCallback(async (lng: string) => {
@@ -45,7 +36,7 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
 };
 
 export const useTranslation = () => {
-  const context = useContext(LanguageContext);
-  const t = useCallback((key: string) => i18n.t(key), []);
-  return { t, changeLanguage: context.changeLanguage, i18n };
+  const { t, i18n } = useTranslationBase();
+  const { changeLanguage } = useContext(LanguageContext);
+  return { t, i18n, changeLanguage };
 };
