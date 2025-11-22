@@ -8,15 +8,16 @@
     "start": "next start",
     "lint": "next lint"
   },
-  "dependencies": {
-    "next": "16.0.3",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "i18next": "^23.15.1",
-    "i18next-browser-languagedetector": "^8.0.0",
-    "react-i18next": "^15.0.2",
-    "@heroicons/react": "^2.1.5"
-  },
+"dependencies": {
+  "next": "16.0.3",
+  "react": "18.3.1",
+  "react-dom": "18.3.1",
+  "i18next": "^23.15.1",
+  "i18next-browser-languagedetector": "^8.0.0",
+  "react-i18next": "^15.0.2",
+  "i18next-http-backend": "^2.5.2",
+  "@heroicons/react": "^2.1.5"
+},
   "devDependencies": {
     "typescript": "^5.6.2",
     "@types/node": "^20",
