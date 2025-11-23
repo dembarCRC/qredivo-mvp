@@ -33,10 +33,8 @@ i18n
     interpolation: { escapeValue: false }
   });
 
-// ESTE ES EL HOOK QUE TODOS TUS COMPONENTES USAN
 export const useTranslation = () => useTranslationBase();
 
-// ESTE ES EL PROVIDER QUE ENVUELVE TODO (named export)
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
-}
+};
