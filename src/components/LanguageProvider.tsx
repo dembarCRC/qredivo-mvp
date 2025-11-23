@@ -1,4 +1,4 @@
-'use client';
+use client';
 
 import React from 'react';
 import i18n from 'i18next';
@@ -33,9 +33,8 @@ i18n
     interpolation: { escapeValue: false }
   });
 
-export const useTranslation = () => useTranslationBase();
-
-// CAMBIO CLAVE: export DEFAULT
 export default function LanguageProvider({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
+
+export const useTranslation = () => useTranslationBase();
