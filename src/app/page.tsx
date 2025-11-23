@@ -1,6 +1,6 @@
 'use client';
 
-import { LanguageProvider } from '@/components/LanguageProvider';
+import LanguageProvider from '@/components/LanguageProvider';
 import Hero from '@/components/Hero';
 import Features from '@/components/Features';
 import HowItWorks from '@/components/HowItWorks';

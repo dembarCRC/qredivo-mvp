@@ -35,6 +35,7 @@ i18n
 
 export const useTranslation = () => useTranslationBase();
 
-export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
+// CAMBIO CLAVE: export DEFAULT
+export default function LanguageProvider({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
-};
+}
