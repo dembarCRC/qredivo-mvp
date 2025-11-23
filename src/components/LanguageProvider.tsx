@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import React from 'react';
 import i18n from 'i18next';
 import { initReactI18next, useTranslation as useTranslationBase } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -33,23 +33,8 @@ i18n
     interpolation: { escapeValue: false }
   });
 
-const LanguageContext = createContext<{ changeLanguage: (lng: string) => Promise<void> }>({
-  changeLanguage: async () => {}
-});
+export const useTranslation = () => useTranslationBase();
 
-export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
-  const changeLanguage = async (lng: string) => {
-    await i18n.changeLanguage(lng);
-  };
-
-  return (
-    <LanguageContext.Provider value={{ changeLanguage }}>
-      {children}
-    </LanguageContext.Provider>
-  );
-};
-
-// ESTE ES EL HOOK QUE TODOS LOS COMPONENTES DEBEN USAR
-export const useTranslation = () => {
-  return useTranslationBase();
-};
+export default function LanguageProvider({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
