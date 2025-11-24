@@ -68,6 +68,8 @@ if (!i18n.isInitialized) {
     resources,
     lng: 'es',
     fallbackLng: 'es',
+    defaultNS: 'translation', // Explicitly set default namespace
+    ns: ['translation'], // Available namespaces
     debug: true, // Enable debug mode to see what's happening
     interpolation: {
       escapeValue: false
