@@ -36,19 +36,6 @@ if (!i18n.isInitialized) {
 }
 
 export default function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [isReady, setIsReady] = useState(false);
-
-  useEffect(() => {
-    // Ensure i18n is ready before rendering
-    if (i18n.isInitialized) {
-      setIsReady(true);
-    }
-  }, []);
-
-  if (!isReady) {
-    return null; // or a loading spinner
-  }
-
   return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
 }
 
