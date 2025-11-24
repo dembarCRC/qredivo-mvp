@@ -1,0 +1,13 @@
+[00:00:03.651] Server  WARN     ⚠ "Found lockfile missing swc dependencies," "patching..."
+[00:00:05.109] Server  WARN     ⚠ Lockfile was successfully patched, please run "npm install" to ensure @next/swc dependencies are downloaded
+[00:00:05.945] Server  LOG     
+[00:00:05.945] Server  LOG        We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+[00:00:05.945] Server  LOG        The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+[00:00:05.945] Server  LOG        	- include was updated to add '.next/dev/types/**/*.ts'
+[00:00:05.946] Server  LOG     
+[00:00:05.946] Server  LOG        The following mandatory changes were made to your tsconfig.json:
+
+[00:00:05.947] Server  LOG        	- jsx was set to react-jsx (next.js uses the React automatic runtime)
+[00:00:05.947] Server  LOG     
+[00:00:06.111] Server  LOG      ✓ Ready in 4.7s
