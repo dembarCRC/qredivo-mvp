@@ -26,7 +26,7 @@ const resources = {
 
 i18n
   .use(LanguageDetector)
-  .use('reactI18next')  // Necesario para react-i18next
+  .use('reactI18next')
   .init({
     resources,
     fallbackLng: 'es',
@@ -36,5 +36,3 @@ i18n
 export default function LanguageProvider({ children }: { children: React.ReactNode }) {
   return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
 }
-
-export const useTranslation = () => i18n.t;  // Hook simple que usa i18n.t directamente
