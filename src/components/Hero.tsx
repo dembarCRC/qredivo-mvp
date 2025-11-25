@@ -5,6 +5,17 @@ export default function Hero() {
   const { t } = useTranslation();
   return (
     <section className="pt-20 pb-10 px-6 text-center">
+            {/* Add the vulture image */}
+      <div className="mb-8">
+        <Image 
+          src="/public/vulture.png" 
+          alt="Beat the Vulture" 
+          width={300} 
+          height={300}
+          className="mx-auto"
+        />
+      </div>
+      
       <h1 className="text-6xl font-black text-emerald-600 dark:text-emerald-400">
         {t('hero.title')}
       </h1>
