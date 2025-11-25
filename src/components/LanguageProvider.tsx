@@ -62,33 +62,28 @@ const resources = {
   }
 };
 
-// Initialize i18n ONCE at module level
-const initI18n = () => {
-  if (!i18n.isInitialized) {
-    i18n
-      .use(initReactI18next)
-      .init({
-        resources,
-        lng: 'es',
-        fallbackLng: 'es',
-        defaultNS: 'translation',
-        ns: ['translation'],
-        keySeparator: '.',
-        interpolation: {
-          escapeValue: false
-        },
-        react: {
-          useSuspense: false
-        },
-        // Prevent re-initialization
-        initImmediate: false
-      });
-  }
-  return i18n;
+// Create a new i18n instance to avoid conflicts
+const createI18n = () => {
+  const instance = i18n.createInstance();
+  instance
+    .use(initReactI18next)
+    .init({
+      resources,
+      lng: 'es',
+      fallbackLng: 'es',
+      ns: ['translation'],
+      defaultNS: 'translation',
+      interpolation: {
+        escapeValue: false
+      },
+      react: {
+        useSuspense: false
+      }
+    });
+  return instance;
 };
 
-// Call immediately at module level
-const i18nInstance = initI18n();
+const i18nInstance = createI18n();
 
 export default function LanguageProvider({ children }: { children: React.ReactNode }) {
   return <I18nextProvider i18n={i18nInstance}>{children}</I18nextProvider>;
