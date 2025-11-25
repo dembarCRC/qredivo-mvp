@@ -2,18 +2,28 @@
 
 import LanguageProvider from '@/components/LanguageProvider';
 import Hero from '@/components/Hero';
-import Features from '@/components/Features';
+import ProblemSolution from '@/components/ProblemSolution';
+import ByTheNumbers from '@/components/ByTheNumbers';
 import HowItWorks from '@/components/HowItWorks';
-import CTA from '@/components/CTA';
+import WhyNow from '@/components/WhyNow';
+import PrivacySecurity from '@/components/PrivacySecurity';
+import SocialProof from '@/components/SocialProof';
+import FinalCTA from '@/components/FinalCTA';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
     <LanguageProvider>
-      <main className="min-h-screen bg-gradient-to-b from-emerald-50 to-white dark:from-gray-900 dark:to-black">
+      <main className="min-h-screen">
         <Hero />
-        <Features />
+        <ProblemSolution />
+        <ByTheNumbers />
         <HowItWorks />
-        <CTA />
+        <WhyNow />
+        <PrivacySecurity />
+        <SocialProof />
+        <FinalCTA />
+        <Footer />
       </main>
     </LanguageProvider>
   );
