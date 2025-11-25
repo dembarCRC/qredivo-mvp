@@ -17,7 +17,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><a href="#como-funciona" className="hover:text-white transition">Cómo funciona</a></li>
               <li><a href="#privacidad" className="hover:text-white transition">Privacidad & Seguridad</a></li>
-              <li><a href="#roadmap" className="hover:text-white transition">Roadmap</a></li>
+              <li><a href="/enterprise" className="hover:text-white transition opacity-50">Empresas / Bancos</a></li>
             </ul>
           </div>
           
