@@ -88,4 +88,6 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
   return <I18nextProvider i18n={i18nInstance}>{children}</I18nextProvider>;
 }
 
-export const useTranslation = useI18nextTranslation;
+export function useTranslation() {
+  return useI18nextTranslation();
+}
