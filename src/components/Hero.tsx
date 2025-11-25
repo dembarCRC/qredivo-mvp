@@ -1,9 +1,21 @@
 'use client';
 import { useTranslation } from '@/components/LanguageProvider';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 
 export default function Hero() {
   const { t } = useTranslation();
+  const [count, setCount] = useState(147); // Starting seed number
+  
+  useEffect(() => {
+    // Simulate growing count (you'll replace this with real API later)
+    const increment = Math.floor(Math.random() * 3) + 1;
+    const timer = setInterval(() => {
+      setCount(prev => prev + increment);
+    }, 30000); // Update every 30 seconds
+    
+    return () => clearInterval(timer);
+  }, []);
   
   return (
     <section className="pt-20 pb-10 px-6 text-center bg-gradient-to-b from-emerald-50 to-white">
@@ -35,15 +47,31 @@ export default function Hero() {
           Construye crédito real desde tu vida diaria. 100% privado. 100% tuyo.
         </p>
         
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-          <input 
-            type="text" 
-            placeholder={t('cta.placeholder')}
-            className="px-6 py-4 rounded-full text-black text-lg border-2 border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-96"
+        {/* Live Counter */}
+        <div className="mb-6">
+          <p className="text-emerald-600 font-bold text-lg">
+            🔥 Ya son +{count} personas en la lista
+          </p>
+        </div>
+        
+        {/* Tally Form Embed - Replace YOUR_FORM_ID with your actual Tally form ID */}
+        <div className="max-w-2xl mx-auto mb-8">
+          <iframe 
+            data-tally-src="https://tally.so/embed/YOUR_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+            loading="lazy"
+            width="100%"
+            height="200"
+            frameBorder="0"
+            marginHeight={0}
+            marginWidth={0}
+            title="Beat the Vulture Waitlist"
+            className="rounded-2xl"
           />
-          <button className="bg-emerald-600 text-white px-10 py-4 rounded-full text-xl font-bold hover:bg-emerald-700 transition shadow-lg hover:shadow-xl transform hover:scale-105 w-full sm:w-auto">
-            {t('cta.button')}
-          </button>
+          <script 
+            dangerouslySetInnerHTML={{
+              __html: `var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}`
+            }}
+          />
         </div>
         
         <div className="text-sm text-gray-500">
