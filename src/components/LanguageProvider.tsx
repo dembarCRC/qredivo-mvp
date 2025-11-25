@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { I18nextProvider, useTranslation as useI18nextTranslation } from 'react-i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -62,40 +62,30 @@ const resources = {
   }
 };
 
-// Initialize i18n immediately
-if (!i18n.isInitialized) {
-  i18n.use(initReactI18next).init({
-    resources,
-    lng: 'es',
-    fallbackLng: 'es',
-    defaultNS: 'translation',
-    ns: ['translation'],
-    debug: true,
-    interpolation: {
-      escapeValue: false
-    },
-    react: {
-      useSuspense: false
-    }
-  });
+// Only initialize once
+let i18nInstance = i18n;
+
+if (!i18nInstance.isInitialized) {
+  i18nInstance
+    .use(initReactI18next)
+    .init({
+      resources,
+      lng: 'es',
+      fallbackLng: 'es',
+      defaultNS: 'translation',
+      ns: ['translation'],
+      keySeparator: '.',
+      interpolation: {
+        escapeValue: false
+      },
+      react: {
+        useSuspense: false
+      }
+    });
 }
 
 export default function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    if (i18n.isInitialized) {
-      console.log('i18n initialized with language:', i18n.language);
-      console.log('Available translations:', i18n.store.data);
-      setMounted(true);
-    }
-  }, []);
-
-  if (!mounted) {
-    return <div>Loading...</div>;
-  }
-
-  return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
+  return <I18nextProvider i18n={i18nInstance}>{children}</I18nextProvider>;
 }
 
 export const useTranslation = useI18nextTranslation;
