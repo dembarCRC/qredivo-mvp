@@ -68,9 +68,9 @@ if (!i18n.isInitialized) {
     resources,
     lng: 'es',
     fallbackLng: 'es',
-    defaultNS: 'translation', // Explicitly set default namespace
-    ns: ['translation'], // Available namespaces
-    debug: true, // Enable debug mode to see what's happening
+    defaultNS: 'translation',
+    ns: ['translation'],
+    debug: true,
     interpolation: {
       escapeValue: false
     },
@@ -84,7 +84,6 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Ensure i18n is ready
     if (i18n.isInitialized) {
       console.log('i18n initialized with language:', i18n.language);
       console.log('Available translations:', i18n.store.data);
@@ -92,7 +91,6 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
     }
   }, []);
 
-  // Show loading state until i18n is ready
   if (!mounted) {
     return <div>Loading...</div>;
   }
