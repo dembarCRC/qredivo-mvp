@@ -57,7 +57,7 @@ export default function Hero() {
         {/* Tally Form Embed - Replace YOUR_FORM_ID with your actual Tally form ID */}
         <div className="max-w-2xl mx-auto mb-8">
           <iframe 
-            data-tally-src="https://tally.so/embed/YOUR_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+            data-tally-src="https://tally.so/embed/ODDp2M?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
             loading="lazy"
             width="100%"
             height="200"
