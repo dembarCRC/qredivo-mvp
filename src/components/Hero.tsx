@@ -9,7 +9,7 @@ export default function Hero() {
       {/* Add the vulture image */}
       <div className="mb-8">
         <Image 
-          src="/public/vulture.png" 
+          src="/vulture.png" 
           alt="Beat the Vulture" 
           width={300} 
           height={300}
