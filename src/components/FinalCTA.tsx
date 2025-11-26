@@ -45,8 +45,8 @@ export default function FinalCTA() {
               width="100%"
               height="220"
               frameBorder="0"
-              marginHeight="0"
-              marginWidth="0"
+              marginHeight={0}       {/* ← numbers, not strings */}
+              marginWidth={0}        {/* ← numbers, not strings */}
               title="Qredivo Waitlist"
             />
             <script
