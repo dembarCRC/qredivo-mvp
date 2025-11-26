@@ -16,7 +16,7 @@ export default function ByTheNumbers() {
           </div>
           <div>
             <div className="text-5xl font-black mb-2">100%</div>
-            <div className="text-xl">Gratis y privado para siempre</div>
+            <div className="text-xl">100% Gratuito y Privado para siempre</div>
           </div>
         </div>
       </div>
