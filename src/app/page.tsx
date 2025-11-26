@@ -5,10 +5,10 @@ import Hero from '@/components/Hero';
 import ProblemSolution from '@/components/ProblemSolution';
 import ByTheNumbers from '@/components/ByTheNumbers';
 import HowItWorks from '@/components/HowItWorks';
+import FinalCTA from '@/components/FinalCTA';        // ← sube aquí
 import WhyNow from '@/components/WhyNow';
 import PrivacySecurity from '@/components/PrivacySecurity';
 import SocialProof from '@/components/SocialProof';
-import FinalCTA from '@/components/FinalCTA';   // ← lo usamos de nuevo
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -20,7 +20,7 @@ export default function Home() {
         <ByTheNumbers />
         <HowItWorks />
 
-        {/* CTA POTENTE justo después de explicar cómo funciona */}
+        {/* CTA FUERTE justo cuando el usuario ya entendió cómo funciona */}
         <FinalCTA />
 
         <WhyNow />
