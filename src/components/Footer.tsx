@@ -31,12 +31,21 @@ export default function Footer() {
                 daniel@qredivo.com
               </a>
             </p>
-            <p className="text-sm">+506 7288 5566</p>
+            <p className="text-sm">
+              <a
+                href="https://wa.me/50672204316"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-emerald-400 hover:underline"
+              >
+                +506 7220 4316 (WhatsApp)
+              </a>
+            </p>
           </div>
         </div>
 
         <div className="border-t border-gray-800 pt-8 text-center text-sm">
-          <p>© 2025 Qredivo. Made with (green heart) for the 45 million unbanked in Mexico.</p>
+          <p>© 2025 Qredivo · Made with (green heart) for the 45 million unbanked in Mexico</p>
         </div>
       </div>
     </footer>
