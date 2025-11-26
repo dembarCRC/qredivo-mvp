@@ -6,12 +6,12 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="text-white font-bold mb-4">Beat the Vulture</h3>
+            <h3 className="text-white font-bold mb-4">Qredivo</h3>
             <p className="text-sm">
               Convirtiendo recibos en crédito real. México primero, luego el mundo.
             </p>
           </div>
-          
+
           <div>
             <h3 className="text-white font-bold mb-4">Producto</h3>
             <ul className="space-y-2 text-sm">
@@ -20,16 +20,23 @@ export default function Footer() {
               <li><a href="/enterprise" className="hover:text-white transition opacity-50">Empresas / Bancos</a></li>
             </ul>
           </div>
-          
+
           <div>
             <h3 className="text-white font-bold mb-4">Contacto</h3>
-            <p className="text-sm">dembar@gmail.com</p>
+            <p className="text-sm">
+              <a
+                href="mailto:daniel@qredivo.com"
+                className="font-medium text-emerald-400 hover:underline"
+              >
+                daniel@qredivo.com
+              </a>
+            </p>
             <p className="text-sm">+506 7288 5566</p>
           </div>
         </div>
-        
+
         <div className="border-t border-gray-800 pt-8 text-center text-sm">
-          <p>© 2025 Beat the Vulture. Made with 💚 for the unbanked.</p>
+          <p>© 2025 Qredivo. Made with (green heart) for the 45 million unbanked in Mexico.</p>
         </div>
       </div>
     </footer>
