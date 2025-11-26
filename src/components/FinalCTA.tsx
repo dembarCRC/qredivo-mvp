@@ -63,5 +63,21 @@ export default function FinalCTA() {
         </p>
       </div>
     </section>
+    <section className="py-16 bg-gray-50">
+  <div className="max-w-4xl mx-auto px-6 text-center">
+    <h3 className="text-3xl font-black text-emerald-600 mb-8">
+      Try the MVP right now · Takes 5 seconds
+    </h3>
+    <a
+      href="https://qredivo.com/scan"   // or /demo if you want a sandbox page
+      className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold text-xl px-10 py-6 rounded-2xl shadow-xl transition transform hover:scale-105"
+    >
+      🔗 Scan any OXXO / CFE receipt → See your ZK proof live
+    </a>
+    <p className="mt-6 text-gray-600">
+      Works with any receipt from the last 5 years · No sign-up required
+    </p>
+  </div>
+</section>
   );
 }
