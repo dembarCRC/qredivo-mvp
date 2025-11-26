@@ -23,7 +23,7 @@ export default function FinalCTA() {
       <section className="py-20 bg-gradient-to-b from-white to-emerald-50">
         <div className="max-w-5xl mx-auto px-6 text-center">
           <h2 className="text-5xl md:text-6xl font-black text-emerald-600 mb-6">
-            ¡Regístrate y vence al buitre  hoy!
+            ¡Regístrate y vence al buitre hoy!
           </h2>
           <p className="text-xl md:text-2xl text-gray-700 mb-4">
             Sé de los primeros 10 000 en México
@@ -50,8 +50,10 @@ export default function FinalCTA() {
               title="Qredivo Waitlist"
             />
             <script
-              dangerouslySetInnerHTML {{
-                __html: `var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(e=>e.src=e.dataset.tallySrc)};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}`
+              dangerouslySetInnerHTML={{
+                __html:
+                  `var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(e=>e.src=e.dataset.tallySrc)};` +
+                  `if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}`
               }}
             />
           </div>
