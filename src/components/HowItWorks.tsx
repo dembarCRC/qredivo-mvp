@@ -1,48 +1,64 @@
 'use client';
-import { useTranslation } from '@/components/LanguageProvider';
 
-export default function HowItWorks() {
-  const { t } = useTranslation();
-  
+import LanguageProvider from '@/components/LanguageProvider';
+import Hero from '@/components/Hero';
+import ProblemSolution from '@/components/ProblemSolution';
+import ByTheNumbers from '@/components/ByTheNumbers';
+import HowItWorks from '@/components/HowItWorks';
+import WhyNow from '@/components/WhyNow';
+import PrivacySecurity from '@/components/PrivacySecurity';
+import SocialProof from '@/components/SocialProof';
+import Footer from '@/components/Footer';
+
+export default function Home() {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-4xl font-black text-center mb-4 text-emerald-600">
-          {t('how.title')}
-        </h2>
-        <p className="text-center text-gray-600 mb-12 text-lg">
-          Menos de 2 segundos. Cero intermediarios.
-        </p>
-        
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="text-center">
-            <div className="bg-emerald-100 w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
-              📱
+    <LanguageProvider>
+      <main className="min-h-screen">
+        <Hero />
+        <ProblemSolution />
+        <ByTheNumbers />
+        <HowItWorks />
+
+        {/* NUEVO CTA POTENTE justo después de explicar cómo funciona */}
+        <section className="py-20 bg-gradient-to-b from-white to-emerald-50">
+          <div className="max-w-5xl mx-auto px-6 text-center">
+            <h2 className="text-4xl md:text-6xl font-black text-emerald-600 mb-6">
+              ¡Regístrate y vence al buitre hoy!
+            </h2>
+            <p className="text-xl md:text-2xl text-gray-700 mb-12 max-w-3xl mx-auto">
+              Sé de los primeros 10 000 en México · Acceso prioritario + 6 meses Premium gratis
+            </p>
+
+            <div className="max-w-2xl mx-auto">
+              <iframe
+                data-tally-src="https://tally.so/embed/ODDp2M?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+                loading="lazy"
+                width="100%"
+                height="240"
+                frameBorder="0"
+                marginHeight={0}
+                marginWidth={0}
+                title="Qredivo Waitlist"
+                className="rounded-2xl shadow-2xl"
+              />
+              <script
+                dangerouslySetInnerHTML={{
+                  __html: `var d=document,w="https://tally.so/widgets/embed.js",v=function(){if(typeof Tally!=='undefined')Tally.loadEmbeds();else d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(e=>e.src=e.dataset.tallySrc)};if(typeof Tally!=='undefined')?v():((d.querySelector('script[src="'+w+'"]')||d.createElement("script")).src=w,d.body.appendChild(d.querySelector('script[src="'+w+'"]')||d.createElement("script")),setTimeout(v,500));`
+                }}
+              />
             </div>
-            <div className="bg-emerald-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl font-black mx-auto mb-4">1</div>
-            <h3 className="text-xl font-bold mb-2">{t('how.step1')}</h3>
-            <p className="text-gray-600">Cualquier QR de OXXO, CFE, Rappi, lo que sea</p>
+
+            <p className="mt-10 text-lg text-gray-600 font-medium">
+              100% Gratuito de usar · Tus datos siempre privados · Nunca vendemos nada
+            </p>
           </div>
-          
-          <div className="text-center">
-            <div className="bg-emerald-100 w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
-              🔒
-            </div>
-            <div className="bg-emerald-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl font-black mx-auto mb-4">2</div>
-            <h3 className="text-xl font-bold mb-2">{t('how.step2')}</h3>
-            <p className="text-gray-600">Tecnología zero-knowledge. Ni nosotros vemos tus datos.</p>
-          </div>
-          
-          <div className="text-center">
-            <div className="bg-emerald-100 w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
-              💰
-            </div>
-            <div className="bg-emerald-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl font-black mx-auto mb-4">3</div>
-            <h3 className="text-xl font-bold mb-2">{t('how.step3')}</h3>
-            <p className="text-gray-600">Mejor crédito, mejores tasas, 100% bajo tu control</p>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+
+        <WhyNow />
+        <PrivacySecurity />
+        <SocialProof />
+        <Footer />
+      </main>
+    </LanguageProvider>
   );
 }
