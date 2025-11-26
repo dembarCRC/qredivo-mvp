@@ -34,7 +34,7 @@ export default function Hero() {
   useEffect(() => {
     const handleVultureClick = (e: KeyboardEvent) => {
       if (e.altKey) {
-        window.open('https://your-deck-and-termsheet-link.pdf', '_blank');
+        window.open('https://1drv.ms/p/c/526101ef0fd80b4a/Ec7oGbuav-5HjuQzuOu-YjUBp_ioXGHIGVdwxb5maxgkSg?e=cqsLWn', '_blank');
       }
     };
     window.addEventListener('keydown', handleVultureClick);
