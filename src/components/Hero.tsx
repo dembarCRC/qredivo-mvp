@@ -24,7 +24,7 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
-  // Easter egg (still works)
+  // Easter egg
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
       if (e.altKey) {
@@ -42,8 +42,8 @@ export default function Hero() {
       bullets: [
         "Turning everyday tax receipts into private credit history",
         "Mexico launch: February 2026",
-        "Raising $12M Seed @ $90M pre-money",                 // ← FIXED
-        `MVP live — +${count.toLocaleString()} people joined in <72h`,
+        "Raising $12M Seed @ $90M pre-money",
+        `MVP live — +${count.toLocaleString()} people joined in {'<'}72h`, // ← FIXED
         "8 active conversations with banks & fintechs",
       ],
       demoButton: "See ZK proof live · 5 seconds · No sign-up",
@@ -54,8 +54,8 @@ export default function Hero() {
       bullets: [
         "Convirtiendo recibos fiscales diarios en historial crediticio privado",
         "Lanzamiento México: Febrero 2026",
-        "Levantando $12M Seed @ $90M pre-money",             // ← FIXED
-        `MVP vivo — +${count.toLocaleString()} personas en <72h`,
+        "Levantando $12M Seed @ $90M pre-money",
+        `MVP vivo — +${count.toLocaleString()} personas en {'<'}72h`, // ← FIXED
         "8 conversaciones activas con bancos y fintechs",
       ],
       demoButton: "Ver prueba ZK en vivo · 5 segundos · Sin registro",
@@ -98,7 +98,6 @@ export default function Hero() {
           ))}
         </div>
 
-        {/* ZK DEMO BUTTON — IMPULSE CLICKS */}
         <div className="mt-12">
           <a
             href="/scan"
@@ -117,7 +116,6 @@ export default function Hero() {
           </a>
         </p>
 
-        {/* TALLY FORM */}
         <div className="mt-16 max-w-xl mx-auto">
           <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="PotatoLightning" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
           <script dangerouslySetInnerHTML={{ __html: `(function(t,a,l,y){t.Tally=function(){t.Tally.q=t.Tally.q||[];t.Tally.q.push(arguments)};t.Tally.q=t.Tally.q||[];var s=a.createElement(l);s.src="https://tally.so/widgets/embed.js";s.async=1;var f=a.getElementsByTagName(l)[0];f.parentNode.insertBefore(s,f)})(window,document,"script");` }} />
@@ -127,7 +125,6 @@ export default function Hero() {
           Sources: SAT CFDI volume (2025), BBVA Research ENIF 2025, Banxico remittances
         </p>
 
-        {/* Investor hint — now visible */}
         <p className="mt-12 text-xs text-gray-400">
           Investors → hold Option/Alt + click the vulture • or write daniel@qredivo.com
         </p>
