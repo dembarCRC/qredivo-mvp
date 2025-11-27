@@ -1,5 +1,4 @@
 'use client';
-
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
@@ -7,38 +6,35 @@ export default function Hero() {
   const [count, setCount] = useState(147);
   const [lang, setLang] = useState<'en' | 'es'>('en');
 
-  // Detect language once
+  // Language detection
   useEffect(() => {
     const browserLang = navigator.language || navigator.languages[0] || 'en';
     setLang(browserLang.startsWith('es') ? 'es' : 'en');
   }, []);
 
-  // Real count from Tally (public endpoint)
+  // Live Tally counter
   useEffect(() => {
     const fetchCount = async () => {
       try {
         const res = await fetch('https://tally.so/widgets/count/ODDp2M');
         const data = await res.json();
         if (data?.total) setCount(data.total);
-      } catch (e) {
-        // Silently keep current count if offline
-      }
+      } catch (e) {}
     };
-
     fetchCount();
-    const interval = setInterval(fetchCount, 60000); // every minute
+    const interval = setInterval(fetchCount, 60000);
     return () => clearInterval(interval);
   }, []);
 
-  // Easter egg for investors
+  // Alt-click easter egg
   useEffect(() => {
-    const handleVultureClick = (e: KeyboardEvent) => {
+    const handle = (e: KeyboardEvent) => {
       if (e.altKey) {
         window.open('https://1drv.ms/p/c/526101ef0fd80b4a/Ec7oGbuav-5HjuQzuOu-YjUBp_ioXGHIGVdwxb5maxgkSg?e=cqsLWn', '_blank');
       }
     };
-    window.addEventListener('keydown', handleVultureClick);
-    return () => window.removeEventListener('keydown', handleVultureClick);
+    window.addEventListener('keydown', handle);
+    return () => window.removeEventListener('keydown', handle);
   }, []);
 
   const content = {
@@ -49,7 +45,7 @@ export default function Hero() {
         "Turning everyday tax receipts worldwide into private credit history",
         "Mexico Feb 2026",
         "$12M Seed @ $90M pre",
-        `MVP live!  +${count.toLocaleString()} waitlist in 72h`,
+        `MVP live! +${count.toLocaleString()} waitlist in 72h`,
       ],
     },
     es: {
@@ -68,8 +64,8 @@ export default function Hero() {
 
   return (
     <section className="pt-16 pb-20 px-6 text-center bg-gradient-to-b from-emerald-50 to-white">
-      {/* Vulture - clickable easter egg */}
-      <div className="mb-10 cursor-pointer" onClick={() => {/* visual feedback only */}}>
+      {/* Vulture */}
+      <div className="mb-10 cursor-pointer">
         <Image
           src="/vulture.png"
           alt="Beat the Vulture"
@@ -81,28 +77,19 @@ export default function Hero() {
       </div>
 
       <div className="max-w-5xl mx-auto">
-        {/* Title */}
         <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
           <span className="text-neutral-900">QREDIVO:</span>{' '}
-          <span className="text-red-600">
-            {title.split(': ')[1]}
-          </span>
+          <span className="text-red-600">{title.split(': ')[1]}</span>
         </h1>
 
-        {/* Tagline */}
-        <p className="text-lg md:text-xl text-gray-600 mb-8 font-medium">
-          {tagline}
-        </p>
+        <p className="text-lg md:text-xl text-gray-600 mb-8 font-medium">{tagline}</p>
 
-        {/* Bullets - exactly like your screenshots */}
         <div className="space-y-4 text-left md:text-center max-w-3xl mx-auto text-lg md:text-xl">
           {bullets.map((bullet, i) => (
             <p
               key={i}
               className={`${
-                i === 3
-                  ? 'text-emerald-600 font-bold text-2xl md:text-3xl'
-                  : 'text-gray-800'
+                i === 3 ? 'text-emerald-600 font-bold text-2xl md:text-3xl' : 'text-gray-800'
               }`}
             >
               • {bullet}
@@ -110,7 +97,6 @@ export default function Hero() {
           ))}
         </div>
 
-        {/* Domain link */}
         <p className="mt-10">
           <a
             href="https://qredivo.com"
@@ -120,12 +106,16 @@ export default function Hero() {
           </a>
         </p>
 
-        {/* Your existing Tally embed stays exactly below this component */}
-        {/* (don’t remove it - just paste this Hero above it) */}
-<p className="mt-12 text-xs text-gray-400">
-  Sources: SAT CFDI volume (2025), BBVA Research ENIF 2024, Banxico remittances
-</p>
-        {/* Tiny investor note */}
+        {/* ←←← THE FORM IS BACK — NEVER REMOVE THIS AGAIN ←←← */}
+        <div className="mt-16 max-w-xl mx-auto">
+          <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="🥔⚡" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
+          <script dangerouslySetInnerHTML={{ __html: `(function(t,a,l,y){t.Tally=function(){t.Tally.q=t.Tally.q||[];t.Tally.q.push(arguments)};t.Tally.q=t.Tally.q||[];var s=a.createElement(l);s.src="https://tally.so/widgets/embed.js";s.async=1;var f=a.getElementsByTagName(l)[0];f.parentNode.insertBefore(s,f)})(window,document,"script");` }} />
+        </div>
+
+        <p className="mt-12 text-xs text-gray-400">
+          Sources: SAT CFDI volume (2025), BBVA Research ENIF 2024, Banxico remittances
+        </p>
+
         <p className="mt-20 text-xs text-gray-400">
           Investors: hold Option/Alt + click the vulture for deck + term sheet
         </p>
