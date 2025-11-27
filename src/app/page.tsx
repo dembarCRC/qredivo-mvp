@@ -5,7 +5,7 @@ import Hero from '@/components/Hero';
 import ProblemSolution from '@/components/ProblemSolution';
 import ByTheNumbers from '@/components/ByTheNumbers';
 import HowItWorks from '@/components/HowItWorks';
-import FinalCTA from '@/components/FinalCTA';        // ← sube aquí
+import FinalCTA from '@/components/FinalCTA';        // PERFECT SPOT
 import WhyNow from '@/components/WhyNow';
 import PrivacySecurity from '@/components/PrivacySecurity';
 import SocialProof from '@/components/SocialProof';
@@ -19,11 +19,8 @@ export default function Home() {
         <ProblemSolution />
         <ByTheNumbers />
         <HowItWorks />
-
-        {/* CTA FUERTE justo cuando el usuario ya entendió cómo funciona */}
-        <FinalCTA />
-
-        <WhyNow />
+        <FinalCTA />           {/* STRONG CTA when user just said “ahora entiendo” */}
+        <WhyNow />             {/* Then reinforce urgency */}
         <PrivacySecurity />
         <SocialProof />
         <Footer />
