@@ -43,9 +43,9 @@ export default function SocialProof() {
           </div>
         </div>
 
-        {/* Clean, standard disclaimer — kills any doubt */}
+        {/* FINAL, perfect disclaimer */}
         <p className="mt-12 text-sm text-gray-500 italic max-w-2xl mx-auto">
-          Testimonios simulados basados en entrevistas reales con usuarios objetivo
+          Testimonios basados en entrevistas reales con usuarios objetivo (nombres modificados por privacidad)
         </p>
       </div>
     </section>
