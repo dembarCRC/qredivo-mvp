@@ -20,6 +20,15 @@ export default function EnterprisePage() {
         </div>
       </section>
 
+      {/* Round status – crystal clear */}
+      <section className="py-8 px-6 bg-white border-b">
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="text-xl text-gray-700">
+            Levantando <strong>$12M Seed @ $90M pre-money</strong> · Cierre proyectado enero–febrero 2026
+          </p>
+        </div>
+      </section>
+
       {/* One-liner */}
       <section className="py-12 px-6 bg-emerald-600 text-white">
         <div className="max-w-5xl mx-auto text-center">
@@ -29,56 +38,49 @@ export default function EnterprisePage() {
         </div>
       </section>
 
-      {/* EL PROBLEMA – bank POV */}
+      {/* B2B PROBLEM – speaks directly to banks/fintechs */}
       <section className="py-20 px-6">
         <div className="max-w-5xl mx-auto text-center">
-          <h2 className="text-4xl font-black mb-12 text-emerald-600">El cliente que no puedes ver</h2>
+          <h2 className="text-4xl font-black mb-12 text-emerald-600">El segmento que rechazas hoy</h2>
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <div className="bg-red-50 p-8 rounded-2xl">
-              <p className="text-xl font-bold text-gray-800 mb-4">45 M adultos</p>
-              <p className="text-gray-700">Historial crediticio delgado o nulo (BBVA ENIF 2025)</p>
+              <p className="text-xl font-bold text-gray-800 mb-3">Altos rechazos</p>
+              <p className="text-gray-700">en clientes cash / cripto / remesas</p>
             </div>
             <div className="bg-red-50 p-8 rounded-2xl">
-              <p className="text-xl font-bold text-gray-800 mb-4">{'>'}60 % transacciones</p>
-              <p className="text-gray-700">Siguen siendo en efectivo o cripto</p>
+              <p className="text-xl font-bold text-gray-800 mb-3">Scores tradicionales</p>
+              <p className="text-gray-700">no capturan el historial real de gasto CFDI</p>
             </div>
             <div className="bg-red-50 p-8 rounded-2xl">
-              <p className="text-xl font-bold text-gray-800 mb-4">Default rates altos</p>
-              <p className="text-gray-700">Porque los scores tradicionales fallan en este segmento</p>
+              <p className="text-xl font-bold text-gray-800 mb-3">Riesgo regulatorio</p>
+              <p className="text-gray-700">al pedir datos sensibles sin necesidad</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* LA SOLUCIÓN – enterprise value prop (fixed > characters) */}
+      {/* B2B SOLUTION – what banks actually buy */}
       <section className="py-20 px-6 bg-emerald-50">
         <div className="max-w-5xl mx-auto text-center">
-          <h2 className="text-4xl font-black mb-12 text-emerald-600">Qredivo para instituciones</h2>
+          <h2 className="text-4xl font-black mb-12 text-emerald-600">Origina mejor y más rápido</h2>
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left">
             <div className="bg-white p-8 rounded-2xl shadow-lg">
-              <h3 className="text-xl font-bold text-emerald-600 mb-3">Para bancos y prestamistas</h3>
-              <p className="text-gray-700">
-                Reduce defaults {'>'}30 % en segmento cash-heavy usando pruebas ZK de gasto real sin pedir estados de cuenta.
-              </p>
+              <h3 className="text-xl font-bold text-emerald-600 mb-3">Menos fricción KYC</h3>
+              <p className="text-gray-700">Underwriting instantáneo con pruebas ZK — sin pedir recibos crudos</p>
             </div>
             <div className="bg-white p-8 rounded-2xl shadow-lg">
-              <h3 className="text-xl font-bold text-emerald-600 mb-3">Para fintechs BNPL y wallets</h3>
-              <p className="text-gray-700">
-                Origina crédito en {'<'}2 minutos con solo una prueba zero-knowledge → conversión +40 % vs KYC tradicional.
-              </p>
+              <h3 className="text-xl font-bold text-emerald-600 mb-3">Nueva capa de datos</h3>
+              <p className="text-gray-700">+3.6 mil millones de CFDI verificables al año que hoy ignoras</p>
             </div>
             <div className="bg-white p-8 rounded-2xl shadow-lg">
-              <h3 className="text-xl font-bold text-emerald-600 mb-3">Para wallets cripto y remesas</h3>
-              <p className="text-gray-700">
-                Convierte usuarios crypto-only en clientes crediticios sin romper su privacidad.
-              </p>
+              <h3 className="text-xl font-bold text-emerald-600 mb-3">Cumplimiento mejorado</h3>
+              <p className="text-gray-700">Ves patrones de gasto real — nunca datos sensibles del cliente</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* The Number That Matters + Revenue Model + Contact + Footer (unchanged) */}
-      {/* ... rest of your original sections exactly as before ... */}
+      {/* Keep the rest of your existing sections (The Number, Revenue Model, Contact, Footer) exactly as they are — they’re perfect */}
 
       <section className="py-20 px-6 bg-emerald-600 text-white text-center">
         <div className="max-w-3xl mx-auto">
