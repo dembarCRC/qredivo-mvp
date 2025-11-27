@@ -72,7 +72,8 @@ export default function FinalCTA() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h3 className="text-3xl font-black text-emerald-600 mb-8">
-            Prueba el MVP ahora mismo · 5 segundos
+            Prueba la demo del MVP ahora mismo · 5 segundos
+→ Escanea cualquier recibo y ve tu prueba ZK en vivo
           </h3>
           <a
             href="/scan"
