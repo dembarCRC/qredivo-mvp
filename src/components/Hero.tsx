@@ -24,7 +24,7 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
-  // Easter egg
+  // Easter egg (still works)
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
       if (e.altKey) {
@@ -42,7 +42,7 @@ export default function Hero() {
       bullets: [
         "Turning everyday tax receipts into private credit history",
         "Mexico launch: February 2026",
-        "$12M Seed @ $90M pre-money",
+        "Raising $12M Seed @ $90M pre-money",                 // ← FIXED
         `MVP live — +${count.toLocaleString()} people joined in <72h`,
         "8 active conversations with banks & fintechs",
       ],
@@ -54,7 +54,7 @@ export default function Hero() {
       bullets: [
         "Convirtiendo recibos fiscales diarios en historial crediticio privado",
         "Lanzamiento México: Febrero 2026",
-        "$12M Seed @ $90M pre-money",
+        "Levantando $12M Seed @ $90M pre-money",             // ← FIXED
         `MVP vivo — +${count.toLocaleString()} personas en <72h`,
         "8 conversaciones activas con bancos y fintechs",
       ],
@@ -90,9 +90,7 @@ export default function Hero() {
             <p
               key={i}
               className={`font-medium ${
-                i >= 3
-                  ? 'text-emerald-600 font-bold text-2xl md:text-3xl'
-                  : 'text-gray-800'
+                i >= 3 ? 'text-emerald-600 font-bold text-2xl md:text-3xl' : 'text-gray-800'
               }`}
             >
               • {bullet}
@@ -100,7 +98,7 @@ export default function Hero() {
           ))}
         </div>
 
-        {/* ZK DEMO BUTTON IN HERO — IMPULSE TRIGGER */}
+        {/* ZK DEMO BUTTON — IMPULSE CLICKS */}
         <div className="mt-12">
           <a
             href="/scan"
@@ -129,8 +127,9 @@ export default function Hero() {
           Sources: SAT CFDI volume (2025), BBVA Research ENIF 2025, Banxico remittances
         </p>
 
-        <p className="mt-20 text-xs text-gray-400">
-          Investors: hold Option/Alt + click the vulture for deck + term sheet
+        {/* Investor hint — now visible */}
+        <p className="mt-12 text-xs text-gray-400">
+          Investors → hold Option/Alt + click the vulture • or write daniel@qredivo.com
         </p>
       </div>
     </section>
