@@ -31,20 +31,22 @@ export default function FinalCTA() {
           <p className="text-xl md:text-2xl text-gray-700 mb-10">
             Acceso prioritario + 6 meses de Premium gratis
           </p>
+
           <div className="my-12">
             <p className="text-2xl font-bold text-emerald-600">
               Ya son +{count.toLocaleString()} personas en la lista
             </p>
           </div>
-          <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl p-6">
+
+          <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl p-8">
             <iframe
               data-tally-src="https://tally.so/embed/ODDp2M?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
               loading="lazy"
               width="100%"
-              height="220"
-              frameBorder={0}
-              marginHeight={0}
-              marginWidth={0}
+              height="240"
+              frameBorder="0"
+              marginHeight="0"
+              marginWidth="0"
               title="Qredivo Waitlist"
             />
             <script
@@ -55,8 +57,14 @@ export default function FinalCTA() {
               }}
             />
           </div>
+
           <p className="mt-10 text-lg text-gray-600 font-medium">
             100% Gratuito de usar · Tus datos siempre privados · Cero spam
+          </p>
+
+          {/* Subtle partner nod — perfectly placed */}
+          <p className="mt-12 text-sm text-gray-600 italic">
+            ¿Eres banco o fintech? Escribe directo a daniel@qredivo.com
           </p>
         </div>
       </section>
@@ -65,16 +73,16 @@ export default function FinalCTA() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h3 className="text-3xl font-black text-emerald-600 mb-8">
-            Try the MVP right now · Takes 5 seconds
+            Prueba el MVP ahora mismo · 5 segundos
           </h3>
           <a
             href="/scan"
-            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold text-xl px-10 py-6 rounded-2xl shadow-xl transition transform hover:scale-105"
+            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold text-xl px-12 py-6 rounded-2xl shadow-xl transition transform hover:scale-105"
           >
-            Scan any OXXO / CFE receipt → See your ZK proof live
+            Escanea cualquier recibo → Ve tu prueba ZK en vivo
           </a>
           <p className="mt-6 text-gray-600">
-            Works with any receipt from the last 5 years · No sign-up required
+            Funciona con cualquier CFDI de los últimos 5 años · Sin registro
           </p>
         </div>
       </section>
