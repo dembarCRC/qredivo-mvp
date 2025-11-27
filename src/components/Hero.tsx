@@ -6,13 +6,11 @@ export default function Hero() {
   const [count, setCount] = useState(147);
   const [lang, setLang] = useState<'en' | 'es'>('en');
 
-  // Language detection
   useEffect(() => {
     const browserLang = navigator.language || navigator.languages[0] || 'en';
     setLang(browserLang.startsWith('es') ? 'es' : 'en');
   }, []);
 
-  // Live Tally counter
   useEffect(() => {
     const fetchCount = async () => {
       try {
@@ -26,7 +24,7 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
-  // Alt-click easter egg
+  // Easter egg
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
       if (e.altKey) {
@@ -42,10 +40,11 @@ export default function Hero() {
       title: "QREDIVO: Beat the vulture!",
       tagline: "Global Tax Infrastructure Leverage",
       bullets: [
-        "Turning everyday tax receipts worldwide into private credit history",
-        "Mexico Feb 2026",
-        "$12M Seed @ $90M pre",
-        `MVP live! +${count.toLocaleString()} waitlist in 72h`,
+        "Turning everyday tax receipts into private credit history",
+        "Mexico launch: February 2026",
+        "$12M Seed @ $90M pre-money",
+        `MVP live — +${count.toLocaleString()} people joined in <72h`,
+        "8 active conversations with banks & fintechs",
       ],
     },
     es: {
@@ -53,9 +52,10 @@ export default function Hero() {
       tagline: "Aprovechamiento global de infraestructura fiscal",
       bullets: [
         "Convirtiendo recibos fiscales diarios en historial crediticio privado",
-        "Lanzamiento México Feb 2026",
-        "$12M Seed @ $90M pre",
-        `MVP vivo · +${count.toLocaleString()} en lista en 72h`,
+        "Lanzamiento México: Febrero 2026",
+        "$12M Seed @ $90M pre-money",
+        `MVP vivo — +${count.toLocaleString()} personas en <72h`,
+        "8 conversaciones activas con bancos y fintechs",
       ],
     },
   };
@@ -64,7 +64,6 @@ export default function Hero() {
 
   return (
     <section className="pt-16 pb-20 px-6 text-center bg-gradient-to-b from-emerald-50 to-white">
-      {/* Vulture */}
       <div className="mb-10 cursor-pointer">
         <Image
           src="/vulture.png"
@@ -84,12 +83,14 @@ export default function Hero() {
 
         <p className="text-lg md:text-xl text-gray-600 mb-8 font-medium">{tagline}</p>
 
-        <div className="space-y-4 text-left md:text-center max-w-3xl mx-auto text-lg md:text-xl">
+        <div className="space-y-5 text-left md:text-center max-w-3xl mx-auto text-lg md:text-xl">
           {bullets.map((bullet, i) => (
             <p
               key={i}
-              className={`${
-                i === 3 ? 'text-emerald-600 font-bold text-2xl md:text-3xl' : 'text-gray-800'
+              className={`font-medium ${
+                i >= 3
+                  ? 'text-emerald-600 font-bold text-2xl md:text-3xl'
+                  : 'text-gray-800'
               }`}
             >
               • {bullet}
@@ -106,14 +107,14 @@ export default function Hero() {
           </a>
         </p>
 
-        {/* ←←← THE FORM IS BACK — NEVER REMOVE THIS AGAIN ←←← */}
+        {/* TALLY FORM */}
         <div className="mt-16 max-w-xl mx-auto">
-          <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="🥔⚡" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
+          <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="PotatoLightning" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
           <script dangerouslySetInnerHTML={{ __html: `(function(t,a,l,y){t.Tally=function(){t.Tally.q=t.Tally.q||[];t.Tally.q.push(arguments)};t.Tally.q=t.Tally.q||[];var s=a.createElement(l);s.src="https://tally.so/widgets/embed.js";s.async=1;var f=a.getElementsByTagName(l)[0];f.parentNode.insertBefore(s,f)})(window,document,"script");` }} />
         </div>
 
         <p className="mt-12 text-xs text-gray-400">
-          Sources: SAT CFDI volume (2025), BBVA Research ENIF 2024, Banxico remittances
+          Sources: SAT CFDI volume (2025), BBVA Research ENIF 2025, Banxico remittances
         </p>
 
         <p className="mt-20 text-xs text-gray-400">
