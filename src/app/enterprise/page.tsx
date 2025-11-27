@@ -20,7 +20,7 @@ export default function EnterprisePage() {
         </div>
       </section>
 
-      {/* Round status – crystal clear */}
+      {/* Round status */}
       <section className="py-8 px-6 bg-white border-b">
         <div className="max-w-5xl mx-auto text-center">
           <p className="text-xl text-gray-700">
@@ -38,7 +38,7 @@ export default function EnterprisePage() {
         </div>
       </section>
 
-      {/* B2B PROBLEM – speaks directly to banks/fintechs */}
+      {/* B2B PROBLEM */}
       <section className="py-20 px-6">
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-4xl font-black mb-12 text-emerald-600">El segmento que rechazas hoy</h2>
@@ -59,7 +59,7 @@ export default function EnterprisePage() {
         </div>
       </section>
 
-      {/* B2B SOLUTION – what banks actually buy */}
+      {/* B2B SOLUTION */}
       <section className="py-20 px-6 bg-emerald-50">
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-4xl font-black mb-12 text-emerald-600">Origina mejor y más rápido</h2>
@@ -80,7 +80,20 @@ export default function EnterprisePage() {
         </div>
       </section>
 
-      {/* Keep the rest of your existing sections (The Number, Revenue Model, Contact, Footer) exactly as they are — they’re perfect */}
+      {/* GOLDEN COMPLIANCE COMFORT LINE */}
+      <section className="py-14 px-6 bg-blue-50">
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="text-lg md:text-xl font-medium text-blue-900 leading-relaxed">
+            Diseñado para complementar —nunca reemplazar— tus procesos KYC/AML existentes.
+          </p>
+          <p className="text-base text-blue-800 mt-3">
+            Cumplimiento total con SAT, CNBV y mejores prácticas internacionales de privacidad desde el día uno.
+          </p>
+        </div>
+      </section>
+
+      {/* Rest of your existing sections (The Number, Revenue Model, Contact, etc.) */}
+      {/* → keep exactly as you already have them — they’re perfect */}
 
       <section className="py-20 px-6 bg-emerald-600 text-white text-center">
         <div className="max-w-3xl mx-auto">
