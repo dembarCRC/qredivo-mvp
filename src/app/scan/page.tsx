@@ -16,8 +16,6 @@ export default function ScanDemo() {
           </h1>
 
           <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
-
-            {/* Screenshot */}
             <Image
               src="/proof-mock.png"
               alt="ZK credit proof"
@@ -27,25 +25,14 @@ export default function ScanDemo() {
               priority
             />
 
-            {/* NEW: The single most important block — kills all fuzziness */}
-            <div className="mt-8 bg-emerald-50 rounded-2xl p-6 border border-emerald-200">
-              <p className="font-bold text-emerald-700 mb-3">
-                What the bank (or any lender) actually sees:
-              </p>
-              <ul className="text-left text-gray-800 space-y-2">
-                <li>✓ Proof is mathematically valid and comes from real CFDI receipts</li>
-                <li>✓ Your credit-score-like band (here: 742)</li>
-                <li>✓ Key ranges (e.g., total spend bracket, on-time rate bracket)</li>
-                <li className="text-red-600 font-semibold">
-                  ✗ Never the exact receipts, merchants, dates, or amounts
-                </li>
-              </ul>
-              <p className="mt-4 text-sm text-gray-600">
-                That’s it. Nothing else leaves your phone.
+            {/* THE PERFECT ONE-LINER — kills all remaining doubt */}
+            <div className="mt-8 bg-emerald-50 rounded-2xl p-6 border border-emerald-200 text-left">
+              <p className="text-sm font-medium text-emerald-800 leading-relaxed">
+                The bank learns: your proof is valid, your score band (742), and summary ranges — <strong className="text-emerald-900">not your exact receipts, merchants, dates, or amounts</strong>.
               </p>
             </div>
 
-            {/* Metrics — unchanged */}
+            {/* Metrics */}
             <div className="mt-8 space-y-4 text-left bg-gray-50 rounded-2xl p-6">
               <p className="text-lg font-medium">
                 Verified receipts: <span className="font-bold text-emerald-600">127</span>
@@ -61,16 +48,15 @@ export default function ScanDemo() {
               </p>
             </div>
 
-            {/* Share button */}
             <div className="mt-10 text-center">
               <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xl px-12 py-5 rounded-2xl shadow-xl transition transform hover:scale-105">
                 Share proof with any lender
               </button>
             </div>
 
-            {/* Final disclaimer */}
+            {/* Final disclaimer — now uses the exact phrase everyone loves */}
             <p className="mt-10 text-sm text-gray-500 text-center">
-              Demo using sample data (not a real user) — Full version launches Feb 2026 in Mexico.
+              Example data only (not a real user) — Full version launches Feb 2026 in Mexico.
             </p>
           </div>
         </div>
