@@ -11,7 +11,6 @@ export default function Footer() {
               Convirtiendo recibos en crédito real. México primero, luego el mundo.
             </p>
           </div>
-
           <div>
             <h3 className="text-white font-bold mb-4">Producto</h3>
             <ul className="space-y-2 text-sm">
@@ -20,7 +19,6 @@ export default function Footer() {
               <li><a href="/enterprise" className="hover:text-white transition opacity-50">Empresas / Bancos</a></li>
             </ul>
           </div>
-
           <div>
             <h3 className="text-white font-bold mb-4">Contacto</h3>
             <p className="text-sm">
@@ -43,9 +41,8 @@ export default function Footer() {
             </p>
           </div>
         </div>
-
         <div className="border-t border-gray-800 pt-8 text-center text-sm">
-          <p>© 2025 Qredivo · Made with (green heart) for the 45 million unbanked in Mexico</p>
+          <p>© 2025 Qredivo · Made with 💚 for the 45 million unbanked in Mexico</p>
         </div>
       </div>
     </footer>
