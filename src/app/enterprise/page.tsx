@@ -236,6 +236,12 @@ export default function EnterprisePage() {
             </p>
           </div>
           <div className="bg-white rounded-2xl p-8 shadow-lg mb-8">
+            <h3 className="text-xl font-bold mb-4">Co-Fundador</h3>
+            <p className="text-gray-700">
+              Ethereum Foundation
+            </p>
+          </div>
+          <div className="bg-white rounded-2xl p-8 shadow-lg mb-8">
             <h3 className="text-xl font-bold mb-4">Asesores</h3>
             <ul className="space-y-2 text-gray-700">
               <li>• Ex-director de Condusef</li>
