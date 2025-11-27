@@ -19,12 +19,12 @@ export default function FinalCTA() {
 
   return (
     <>
-      {/* MAIN WAITLIST CTA */}
       <section className="py-20 bg-gradient-to-b from-white to-emerald-50">
         <div className="max-w-5xl mx-auto px-6 text-center">
           <h2 className="text-5xl md:text-6xl font-black text-emerald-600 mb-6">
             ¡Regístrate y vence al buitre hoy!
           </h2>
+
           <p className="text-xl md:text-2xl text-gray-700 mb-4">
             Sé de los primeros 10 000 en México
           </p>
@@ -45,8 +45,8 @@ export default function FinalCTA() {
               width="100%"
               height="240"
               frameBorder="0"
-              marginHeight="0"
-              marginWidth="0"
+              marginHeight={0}
+              marginWidth={0}
               title="Qredivo Waitlist"
             />
             <script
@@ -62,14 +62,13 @@ export default function FinalCTA() {
             100% Gratuito de usar · Tus datos siempre privados · Cero spam
           </p>
 
-          {/* Subtle partner nod — perfectly placed */}
           <p className="mt-12 text-sm text-gray-600 italic">
             ¿Eres banco o fintech? Escribe directo a daniel@qredivo.com
           </p>
         </div>
       </section>
 
-      {/* TRY THE MVP BUTTON */}
+      {/* TRY THE MVP */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h3 className="text-3xl font-black text-emerald-600 mb-8">
