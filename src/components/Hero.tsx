@@ -122,7 +122,9 @@ export default function Hero() {
 
         {/* Your existing Tally embed stays exactly below this component */}
         {/* (don’t remove it - just paste this Hero above it) */}
-
+<p className="mt-12 text-xs text-gray-400">
+  Sources: SAT CFDI volume (2025), BBVA Research ENIF 2024, Banxico remittances
+</p>
         {/* Tiny investor note */}
         <p className="mt-20 text-xs text-gray-400">
           Investors: hold Option/Alt + click the vulture for deck + term sheet
