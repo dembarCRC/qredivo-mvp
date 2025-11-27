@@ -46,6 +46,7 @@ export default function Hero() {
         `MVP live — +${count.toLocaleString()} people joined in <72h`,
         "8 active conversations with banks & fintechs",
       ],
+      demoButton: "See ZK proof live · 5 seconds · No sign-up",
     },
     es: {
       title: "QREDIVO: Vence al buitre",
@@ -57,10 +58,11 @@ export default function Hero() {
         `MVP vivo — +${count.toLocaleString()} personas en <72h`,
         "8 conversaciones activas con bancos y fintechs",
       ],
+      demoButton: "Ver prueba ZK en vivo · 5 segundos · Sin registro",
     },
   };
 
-  const { title, tagline, bullets } = content[lang];
+  const { title, tagline, bullets, demoButton } = content[lang];
 
   return (
     <section className="pt-16 pb-20 px-6 text-center bg-gradient-to-b from-emerald-50 to-white">
@@ -96,6 +98,16 @@ export default function Hero() {
               • {bullet}
             </p>
           ))}
+        </div>
+
+        {/* ZK DEMO BUTTON IN HERO — IMPULSE TRIGGER */}
+        <div className="mt-12">
+          <a
+            href="/scan"
+            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold text-xl px-10 py-5 rounded-2xl shadow-xl transition transform hover:scale-105"
+          >
+            {demoButton}
+          </a>
         </div>
 
         <p className="mt-10">
