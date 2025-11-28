@@ -8,19 +8,26 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-bold mb-4">Qredivo</h3>
             <p className="text-sm">
-              Convirtiendo recibos en crédito real. México primero, luego el mundo.
+              Turning receipts into private credit history with ZK. 
+              Mexico Feb 2026 → Global.
+            </p>
+            <p className="text-xs mt-2 text-emerald-400">
+              $12M Seed @ $90M pre ($2.3M soft-circled)
             </p>
           </div>
+
           <div>
-            <h3 className="text-white font-bold mb-4">Producto</h3>
+            <h3 className="text-white font-bold mb-4">Product</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="#como-funciona" className="hover:text-white transition">Cómo funciona</a></li>
-              <li><a href="#privacidad" className="hover:text-white transition">Privacidad & Seguridad</a></li>
-              <li><a href="/enterprise" className="hover:text-white transition opacity-50">Empresas / Bancos</a></li>
+              <li><a href="#como-funciona" className="hover:text-white transition">How it works</a></li>
+              <li><a href="#privacidad" className="hover:text-white transition">Privacy & Security</a></li>
+              <li><a href="/enterprise" className="hover:text-white transition opacity-50">Banks / Enterprise</a></li>
             </ul>
           </div>
+
           <div>
-            <h3 className="text-white font-bold mb-4">Contacto</h3>
+            <h3 className="text-white font-bold mb-4">Contact</h3>
+            <p className="text-sm mb-1">Team: 30+ yrs IT + Ethereum Foundation + ex-Condusef</p>
             <p className="text-sm">
               <a
                 href="mailto:daniel@qredivo.com"
@@ -36,13 +43,31 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="font-medium text-emerald-400 hover:underline"
               >
-                +506 7220 4316 (WhatsApp)
+                +506 7220 4316 (WhatsApp Business)
               </a>
             </p>
+            <div className="flex space-x-4 mt-4">
+              <a href="https://linkedin.com/company/qredivo" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">
+                LinkedIn
+              </a>
+              <a href="https://x.com/qredivo" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:text-sky-300">
+                X
+              </a>
+              <a href="https://instagram.com/qredivo" target="_blank" rel="noopener noreferrer" className="text-pink-400 hover:text-pink-300">
+                IG
+              </a>
+              <a href="https://facebook.com/profile.php?id=61584057793023" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:text-blue-400">
+                FB
+              </a>
+            </div>
           </div>
         </div>
+
         <div className="border-t border-gray-800 pt-8 text-center text-sm">
-          <p>© 2025 Qredivo · Made with 💚 for the 45 million unbanked in Mexico</p>
+          <p>© 2025 Qredivo · Made with 💚 for the 45M unbanked in Mexico</p>
+          <p className="mt-2 text-xs opacity-75">
+            MVP live: +147 waitlist in 72h · 8 active bank conversations
+          </p>
         </div>
       </div>
     </footer>
