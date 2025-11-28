@@ -8,11 +8,13 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-bold mb-4">Qredivo</h3>
             <p className="text-sm">
-              Turning receipts into private credit history with ZK. 
-              Mexico Feb 2026 → Global.
+              Turning receipts into private credit history with ZK
             </p>
             <p className="text-xs mt-2 text-emerald-400">
               $12M Seed @ $90M pre ($2.3M soft-circled)
+            </p>
+            <p className="text-xs mt-1 text-gray-500">
+              Lenders pay us $0.8-$4 to verify proofs
             </p>
           </div>
 
@@ -27,7 +29,9 @@ export default function Footer() {
 
           <div>
             <h3 className="text-white font-bold mb-4">Contact</h3>
-            <p className="text-sm mb-1">Team: 30+ yrs IT + Ethereum Foundation + ex-Condusef</p>
+            <p className="text-sm mb-3 text-gray-300">
+              Team: ex-Condusef advisor + Polygon ID engineer
+            </p>
             <p className="text-sm">
               <a
                 href="mailto:daniel@qredivo.com"
@@ -46,17 +50,17 @@ export default function Footer() {
                 +506 7220 4316 (WhatsApp Business)
               </a>
             </p>
-            <div className="flex space-x-4 mt-4">
-              <a href="https://linkedin.com/company/qredivo" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">
+            <div className="flex flex-wrap gap-4 mt-4">
+              <a href="https://linkedin.com/company/qredivo" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 text-sm font-medium">
                 LinkedIn
               </a>
-              <a href="https://x.com/qredivo" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:text-sky-300">
+              <a href="https://x.com/qredivo" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:text-sky-300 text-sm font-medium">
                 X
               </a>
-              <a href="https://instagram.com/qredivo" target="_blank" rel="noopener noreferrer" className="text-pink-400 hover:text-pink-300">
+              <a href="https://instagram.com/qredivo" target="_blank" rel="noopener noreferrer" className="text-pink-400 hover:text-pink-300 text-sm font-medium">
                 IG
               </a>
-              <a href="https://facebook.com/profile.php?id=61584057793023" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:text-blue-400">
+              <a href="https://facebook.com/profile.php?id=61584057793023" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:text-blue-400 text-sm font-medium">
                 FB
               </a>
             </div>
