@@ -30,7 +30,7 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-bold mb-4">Contact</h3>
             <p className="text-sm mb-3 text-gray-300">
-              Team: ex-Condusef advisor + Polygon ID engineer
+              Team: Ethereum Foundation co-founder + ex-Condusef advisor + Polygon ID engineer
             </p>
             <p className="text-sm">
               <a
