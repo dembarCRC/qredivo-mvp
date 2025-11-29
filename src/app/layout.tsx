@@ -1,6 +1,5 @@
 import './globals.css';
 import I18nextProviderWrapper from '../components/I18nextProvider';
-import { Analytics } from '@vercel/analytics/react'; // ← ADDED
 
 export const metadata = {
   title: 'QREDIVO: Beat the vulture!',
@@ -16,8 +15,6 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <I18nextProviderWrapper>{children}</I18nextProviderWrapper>
-        {/* VERCEL ANALYTICS — TRACKS EVERY EASTER EGG CLICK */}
-        <Analytics />
       </body>
     </html>
   );
