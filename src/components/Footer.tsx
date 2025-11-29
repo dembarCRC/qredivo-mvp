@@ -14,7 +14,7 @@ export default function Footer() {
               $12M Seed @ $90M pre ($2.3M soft-circled)
             </p>
             <p className="text-xs mt-1 text-gray-500">
-              Lenders pay us $0.8-$4 to verify proofs
+              Lenders pay us $0.8-$4 per verification
             </p>
           </div>
 
@@ -30,7 +30,7 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-bold mb-4">Contact</h3>
             <p className="text-sm mb-3 text-gray-300">
-              Team: Ethereum Foundation co-founder + ex-Condusef advisor + Polygon ID engineer
+              Team: Ethereum Foundation co-founder · ex-Condusef advisor · Polygon ID engineer
             </p>
             <p className="text-sm">
               <a
