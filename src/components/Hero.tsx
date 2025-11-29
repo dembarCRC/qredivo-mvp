@@ -2,6 +2,12 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
+
 export default function Hero() {
   const [count, setCount] = useState(147);
   const [lang, setLang] = useState<'en' | 'es'>('en');
@@ -32,7 +38,7 @@ export default function Hero() {
   // ENHANCED EASTER EGG: Alt/Option + Click OR Mobile Long-Press
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.altKey || e.metaKey) { // Alt (Win/Linux) + Option (Mac)
+      if (e.altKey || e.metaKey) {
         setIsAltPressed(true);
       }
     };
@@ -75,18 +81,25 @@ export default function Hero() {
     }
   };
 
-  // TRACK INVESTOR ENGAGEMENT
+  // TYPE-SAFE ANALYTICS (no gtag error)
   const trackEasterEgg = (method: string) => {
-    if (typeof window !== 'undefined') {
-      // Google Analytics / Vercel Analytics
-      window.gtag?.('event', 'easter_egg', {
+    console.log('🦅🥔 EASTER EGG TRIGGERED:', method);
+    
+    // Safe gtag call (won't break build)
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'easter_egg', {
         event_category: 'investor_engagement',
         event_label: method,
         value: 1
       });
-      
-      // Console for debugging
-      console.log('🦅🥔 EASTER EGG TRIGGERED:', method);
+    }
+    
+    // Vercel Analytics (always works)
+    if (typeof window !== 'undefined') {
+      (window as any).analytics?.track?.('Easter Egg Clicked', {
+        method,
+        timestamp: new Date().toISOString()
+      });
     }
   };
 
@@ -154,13 +167,13 @@ export default function Hero() {
             <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 
               bg-gradient-to-r from-red-600/90 to-pink-600/90 
               text-white px-4 py-2 rounded-full text-sm font-bold 
-              animate-bounce shadow-lg border border-white/20">
+              animate-bounce shadow-lg border border-white/20 z-10">
               🥔👀 DECK INSIDE! Click NOW
             </div>
           )}
         </div>
 
-        {/* YOUR EXISTING CONTENT - UNCHANGED */}
+        {/* YOUR EXISTING CONTENT */}
         <div className="max-w-5xl mx-auto">
           <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
             <span className="text-neutral-900">QREDIVO:</span>{' '}
@@ -196,7 +209,7 @@ export default function Hero() {
             </a>
           </div>
           
-          {/* YOUR WAITLIST FORM - UNCHANGED */}
+          {/* YOUR WAITLIST FORM */}
           <div className="mt-16 max-w-xl mx-auto">
             <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="PotatoLightning" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
             <script dangerouslySetInnerHTML={{ __html: `(function(t,a,l,y){t.Tally=function(){t.Tally.q=t.Tally.q||[];t.Tally.q.push(arguments)};t.Tally.q=t.Tally.q||[];var s=a.createElement(l);s.src="https://tally.so/widgets/embed.js";s.async=1;var f=a.getElementsByTagName(l)[0];f.parentNode.insertBefore(s,f)})(window,document,"script");` }} />
@@ -216,7 +229,7 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* EASTER EGG MODAL - DECK + CTA */}
+      {/* EASTER EGG MODAL */}
       {showEasterEgg && (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center z-50 p-4">
           <div className="bg-gradient-to-br from-emerald-900/95 via-gray-900/95 to-red-900/90 
@@ -241,9 +254,8 @@ export default function Hero() {
             </div>
             
             <div className="grid lg:grid-cols-2 gap-8 mb-8">
-              {/* DECK DOWNLOAD */}
               <a
-                href="https://1drv.ms/p/c/526101ef0fd80b4a/Ec7oGbuav-5HjuQzuOu-YjUBp_ioXGHIGVdwxb5maxgkSg?e=cqsLWn" // YOUR DECK LINK
+                href="https://1drv.ms/p/c/526101ef0fd80b4a/Ec7oGbuav-5HjuQzuOu-YjUBp_ioXGHIGVdwxb5maxgkSg?e=cqsLWn"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative bg-gradient-to-br from-emerald-600/90 to-blue-700/90 
@@ -251,19 +263,16 @@ export default function Hero() {
                   transition-all duration-500 transform hover:scale-105 hover:shadow-2xl 
                   border-2 border-white/20 overflow-hidden"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/20 to-red-500/20 
-                  opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="text-6xl mb-4 relative z-10">📊</div>
-                <h3 className="font-black text-white text-2xl mb-3 relative z-10">Pitch Deck</h3>
-                <p className="text-emerald-100/90 text-lg relative z-10">
+                <div className="text-6xl mb-4">📊</div>
+                <h3 className="font-black text-white text-2xl mb-3">Pitch Deck</h3>
+                <p className="text-emerald-100/90 text-lg">
                   10 slides · $12M @ $90M pre · $2.3M soft-circled
                 </p>
-                <p className="mt-4 text-sm text-gray-300 relative z-10 font-mono">
+                <p className="mt-4 text-sm text-gray-300 font-mono">
                   Spots filling fast → First 10 investors get priority beta
                 </p>
               </a>
               
-              {/* INSTANT CONTACT */}
               <a
                 href="https://wa.me/50672204316?text=👀%20Found%20the%20easter%20egg!%20Let's%20talk%20deck%20+%20term%20sheet"
                 className="group relative bg-gradient-to-br from-purple-600/90 to-pink-600/90 
@@ -271,14 +280,12 @@ export default function Hero() {
                   transition-all duration-500 transform hover:scale-105 hover:shadow-2xl 
                   border-2 border-white/20 overflow-hidden"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-green-400/20 to-emerald-500/20 
-                  opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="text-6xl mb-4 relative z-10">💬</div>
-                <h3 className="font-black text-white text-2xl mb-3 relative z-10">Talk Now</h3>
-                <p className="text-purple-100/90 text-lg relative z-10">
+                <div className="text-6xl mb-4">💬</div>
+                <h3 className="font-black text-white text-2xl mb-3">Talk Now</h3>
+                <p className="text-purple-100/90 text-lg">
                   WhatsApp → 5 min call · Deck + term sheet ready
                 </p>
-                <p className="mt-4 text-sm text-gray-300 relative z-10 font-mono">
+                <p className="mt-4 text-sm text-gray-300 font-mono">
                   Team: EF co-founder + ex-Condusef + Polygon ID
                 </p>
               </a>
