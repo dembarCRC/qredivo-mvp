@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { useEasterEgg } from '@/hooks/useEasterEgg';
+import { useEasterEgg } from '../hooks/useEasterEgg';
 
 declare global {
   interface Window {
