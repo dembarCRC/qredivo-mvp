@@ -49,21 +49,7 @@ export default function Hero() {
   }, []);
 
   // EASTER EGG — using your hook (now works perfectly)
-const vultureRef = useEasterEgg<HTMLImageElement>(() => {
-  console.log('EASTER EGG TRIGGERED: vulture');
-  if (typeof window !== 'undefined') {
-    window.gtag?.('event', 'easter_egg', {
-      event_category: 'investor_engagement',
-      event_label: 'vulture_trigger',
-      value: 1,
-    });
-    (window as any).analytics?.track?.('Easter Egg Clicked', {
-      method: 'vulture',
-      timestamp: new Date().toISOString(),
-    });
-  }
-  setShowEasterEgg(true);
-});
+  const vultureRef = useEasterEgg<HTMLImageElement>(() => {
     console.log('EASTER EGG TRIGGERED: vulture');
     if (typeof window !== 'undefined') {
       window.gtag?.('event', 'easter_egg', {
@@ -170,7 +156,7 @@ const vultureRef = useEasterEgg<HTMLImageElement>(() => {
           </div>
 
           <div className="mt-16 max-w-xl mx-auto">
-            <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="PotatoLightning" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
+            <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="🦅" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
             <script dangerouslySetInnerHTML={{ __html: `(function(t,a,l,y){t.Tally=function(){t.Tally.q=t.Tally.q||[];t.Tally.q.push(arguments)};t.Tally.q=t.Tally.q||[];var s=a.createElement(l);s.src="https://tally.so/widgets/embed.js";s.async=1;var f=a.getElementsByTagName(l)[0];f.parentNode.insertBefore(s,f)})(window,document,"script");` }} />
           </div>
 
@@ -192,7 +178,7 @@ const vultureRef = useEasterEgg<HTMLImageElement>(() => {
           <div className="bg-gradient-to-br from-emerald-900/95 via-gray-900/95 to-red-900/90 rounded-3xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto border-2 border-emerald-500/50 shadow-2xl">
             <div className="flex justify-between items-center mb-8">
               <div className="flex items-center gap-4">
-                <div className="text-5xl animate-bounce">PotatoLightning</div>
+                <div className="text-5xl animate-bounce">🦅</div>
                 <div>
                   <h2 className="text-4xl font-black text-white">You Found It!</h2>
                   <p className="text-emerald-400 text-lg font-semibold">Smart investor move</p>
@@ -205,20 +191,20 @@ const vultureRef = useEasterEgg<HTMLImageElement>(() => {
             <div className="grid lg:grid-cols-2 gap-8 mb-8">
               <a href="https://1drv.ms/p/c/526101ef0fd80b4a/Ec7oGbuav-5HjuQzuOu-YjUBp_ioXGHIGVdwxb5maxgkSg?e=cqsLWn" target="_blank" rel="noopener noreferrer"
                 className="group relative bg-gradient-to-br from-emerald-600/90 to-blue-700/90 hover:from-emerald-500 hover:to-blue-600 rounded-2xl p-8 text-center transition-all duration-500 transform hover:scale-105 hover:shadow-2xl border-2 border-white/20">
-                <div className="text-6xl mb-4">Chart</div>
+                <div className="text-6xl mb-4">📊</div>
                 <h3 className="font-black text-white text-2xl mb-3">Pitch Deck</h3>
                 <p className="text-emerald-100/90 text-lg">10 slides · $12M @ $90M pre · $2.3M soft-circled</p>
               </a>
               <a href="https://wa.me/50672204316?text=Found%20the%20easter%20egg!%20Let's%20talk%20deck%20+%20term%20sheet"
                 className="group relative bg-gradient-to-br from-purple-600/90 to-pink-600/90 hover:from-purple-500 hover:to-pink-500 rounded-2xl p-8 text-center transition-all duration-500 transform hover:scale-105 hover:shadow-2xl border-2 border-white/20">
-                <div className="text-6xl mb-4">Chat</div>
+                <div className="text-6xl mb-4">💬</div>
                 <h3 className="font-black text-white text-2xl mb-3">Talk Now</h3>
                 <p className="text-purple-100/90 text-lg">WhatsApp → 5 min call · Deck + term sheet ready</p>
               </a>
             </div>
             <div className="text-center">
               <p className="text-sm text-gray-400 bg-black/30 rounded-xl p-4 font-mono">
-                P.S. You just joined the top 0.01% who found this Potato
+                P.S. You just joined the top 0.01% who found this 🦅
               </p>
             </div>
           </div>
