@@ -1,14 +1,15 @@
-import { useEffect, useRef } from 'react';
+// src/hooks/useEasterEgg.ts
+import { useEffect, useRef, RefObject } from 'react';
 
-export function useEasterEgg(callback: () => void) {
-  const elementRef = useRef<HTMLElement>(null);
-  const touchTimerRef = useRef<NodeJS.Timeout>();
+export function useEasterEgg<T extends HTMLElement = HTMLElement>(
+  callback: () => void
+): RefObject<T> {
+  const elementRef = useRef<T>(null);
 
   useEffect(() => {
     const element = elementRef.current;
     if (!element) return;
 
-    // Desktop: Option/Alt + Click
     const handleClick = (e: MouseEvent) => {
       if (e.altKey || e.metaKey) {
         e.preventDefault();
@@ -16,36 +17,30 @@ export function useEasterEgg(callback: () => void) {
       }
     };
 
-    // Desktop: Right-click (context menu)
     const handleContextMenu = (e: MouseEvent) => {
       e.preventDefault();
       callback();
     };
 
-    // Mobile: Long press
     const handleTouchStart = (e: TouchEvent) => {
-      touchTimerRef.current = setTimeout(() => {
+      const timer = setTimeout(() => {
         e.preventDefault();
         callback();
       }, 500);
-    };
 
-    const handleTouchEnd = () => {
-      if (touchTimerRef.current) {
-        clearTimeout(touchTimerRef.current);
-      }
+      const clear = () => clearTimeout(timer);
+      element.addEventListener('touchend', clear, { once: true });
+      element.addEventListener('touchcancel', clear, { once: true });
     };
 
     element.addEventListener('click', handleClick);
     element.addEventListener('contextmenu', handleContextMenu);
-    element.addEventListener('touchstart', handleTouchStart, { passive: false });
-    element.addEventListener('touchend', handleTouchEnd);
+    element.addEventListener('touchstarttouch', handleTouchStart, { passive: false });
 
     return () => {
       element.removeEventListener('click', handleClick);
       element.removeEventListener('contextmenu', handleContextMenu);
       element.removeEventListener('touchstart', handleTouchStart);
-      element.removeEventListener('touchend', handleTouchEnd);
     };
   }, [callback]);
 
