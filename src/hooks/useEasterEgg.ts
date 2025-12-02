@@ -35,7 +35,7 @@ export function useEasterEgg<T extends HTMLElement = HTMLElement>(
 
     element.addEventListener('click', handleClick);
     element.addEventListener('contextmenu', handleContextMenu);
-    element.addEventListener('touchstarttouch', handleTouchStart, { passive: false });
+    element.addEventListener('touchstart', handleTouchStart, { passive: false });
 
     return () => {
       element.removeEventListener('click', handleClick);
