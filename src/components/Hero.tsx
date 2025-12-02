@@ -36,7 +36,7 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
-  // Alt/Option key visual feedback
+  // Alt key visual feedback
   useEffect(() => {
     const down = (e: KeyboardEvent) => e.altKey && setIsAltPressed(true);
     const up = () => setIsAltPressed(false);
@@ -48,7 +48,7 @@ export default function Hero() {
     };
   }, []);
 
-  // EASTER EGG — using your perfect hook
+  // EASTER EGG — using your hook (now works perfectly)
   const vultureRef = useEasterEgg(() => {
     console.log('EASTER EGG TRIGGERED: vulture');
     if (typeof window !== 'undefined') {
@@ -98,8 +98,9 @@ export default function Hero() {
     <>
       <section className="pt-16 pb-20 px-6 text-center bg-gradient-to-b from-emerald-50 to-white">
         <div className="mb-10 relative">
+          {/* VULTURE WITH YOUR EASTER EGG HOOK — CLEAN & WORKING */}
           <Image
-            ref={vultureRef}   {/* THIS IS THE ONLY LINE THAT MATTERS */}
+            ref={vultureRef}
             src="/vulture.png"
             alt="Beat the Vulture"
             width={280}
@@ -119,7 +120,7 @@ export default function Hero() {
             }
           />
 
-          {/* Visual hint when Alt is pressed */}
+          {/* Hint when Alt is pressed */}
           {isAltPressed && (
             <div className="absolute -top-12 left-1/2 -translate-x-1/2 
               bg-gradient-to-r from-red-600 to-pink-600 text-white 
@@ -129,7 +130,7 @@ export default function Hero() {
           )}
         </div>
 
-        {/* REST OF YOUR HERO — unchanged */}
+        {/* REST OF HERO — unchanged */}
         <div className="max-w-5xl mx-auto">
           <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
             <span className="text-neutral-900">QREDIVO:</span>{' '}
@@ -171,7 +172,7 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* EASTER EGG MODAL — unchanged */}
+      {/* EASTER EGG MODAL */}
       {showEasterEgg && (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center z-50 p-4">
           <div className="bg-gradient-to-br from-emerald-900/95 via-gray-900/95 to-red-900/90 rounded-3xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto border-2 border-emerald-500/50 shadow-2xl">
@@ -199,12 +200,11 @@ export default function Hero() {
                 <div className="text-6xl mb-4">Chat</div>
                 <h3 className="font-black text-white text-2xl mb-3">Talk Now</h3>
                 <p className="text-purple-100/90 text-lg">WhatsApp → 5 min call · Deck + term sheet ready</p>
-                <p className="mt-4 text-sm text-gray-300 font-mono">Team: EF co-founder + ex-Condusef + Polygon ID</p>
               </a>
             </div>
             <div className="text-center">
               <p className="text-sm text-gray-400 bg-black/30 rounded-xl p-4 font-mono">
-                P.S. You just joined the top 0.01% of visitors who found this Potato
+                P.S. You just joined the top 0.01% who found this Potato
               </p>
             </div>
           </div>
