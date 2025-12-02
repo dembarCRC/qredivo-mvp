@@ -48,7 +48,7 @@ export default function Hero() {
     };
   }, []);
 
-  // EASTER EGG — using your hook (now works perfectly)
+  // EASTER EGG — using your hook
   const vultureRef = useEasterEgg<HTMLImageElement>(() => {
     console.log('EASTER EGG TRIGGERED: vulture');
     if (typeof window !== 'undefined') {
@@ -72,11 +72,11 @@ export default function Hero() {
       bullets: [
         "Turning everyday tax receipts into private credit history",
         "Mexico launch: February 2026",
-        "Raising $12M Seed @ $90M pre-money",
+        "Raising $1.5M Pre-Seed | $15M Cap",
+        "Round Oversubscribed ($2.3M interest) — closing Jan 31",
         `MVP live — +${count.toLocaleString()} people joined in <72h`,
-        "8 active conversations with banks & fintechs",
       ],
-      demoButton: "See ZK proof live · 5 seconds · No sign-up",
+      demoButton: "See ZK proof live · 2 seconds · No sign-up",
     },
     es: {
       title: "QREDIVO: Vence al buitre",
@@ -84,11 +84,11 @@ export default function Hero() {
       bullets: [
         "Convirtiendo recibos fiscales diarios en historial crediticio privado",
         "Lanzamiento México: Febrero 2026",
-        "Levantando $12M Seed @ $90M pre-money",
+        "Levantando $1.5M Pre-Seed | $15M Cap",
+        "Ronda sobresuscrita ($2.3M interés) — cierra Ene 31",
         `MVP vivo — +${count.toLocaleString()} personas en <72h`,
-        "8 conversaciones activas con bancos y fintechs",
       ],
-      demoButton: "Ver prueba ZK en vivo · 5 segundos · Sin registro",
+      demoButton: "Ver prueba ZK en vivo · 2 segundos · Sin registro",
     },
   };
 
@@ -98,7 +98,7 @@ export default function Hero() {
     <>
       <section className="pt-16 pb-20 px-6 text-center bg-gradient-to-b from-emerald-50 to-white">
         <div className="mb-10 relative">
-          {/* VULTURE WITH YOUR EASTER EGG HOOK — CLEAN & WORKING */}
+          {/* VULTURE WITH YOUR EASTER EGG HOOK */}
           <Image
             ref={vultureRef}
             src="/vulture.png"
@@ -130,7 +130,7 @@ export default function Hero() {
           )}
         </div>
 
-        {/* REST OF HERO — unchanged */}
+        {/* REST OF HERO */}
         <div className="max-w-5xl mx-auto">
           <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
             <span className="text-neutral-900">QREDIVO:</span>{' '}
@@ -139,7 +139,7 @@ export default function Hero() {
           <p className="text-lg md:text-xl text-gray-600 mb-8 font-medium">{tagline}</p>
           <div className="space-y-5 text-left md:text-center max-w-3xl mx-auto text-lg md:text-xl">
             {bullets.map((bullet, i) => (
-              <p key={i} className={`font-medium ${i >= 3 ? 'text-emerald-600 font-bold text-2xl md:text-3xl' : 'text-gray-800'}`}>
+              <p key={i} className={`font-medium ${i >= 2 ? 'text-emerald-600 font-bold text-xl md:text-2xl' : 'text-gray-800'}`}>
                 • {bullet}
               </p>
             ))}
@@ -193,13 +193,13 @@ export default function Hero() {
                 className="group relative bg-gradient-to-br from-emerald-600/90 to-blue-700/90 hover:from-emerald-500 hover:to-blue-600 rounded-2xl p-8 text-center transition-all duration-500 transform hover:scale-105 hover:shadow-2xl border-2 border-white/20">
                 <div className="text-6xl mb-4">📊</div>
                 <h3 className="font-black text-white text-2xl mb-3">Pitch Deck</h3>
-                <p className="text-emerald-100/90 text-lg">10 slides · $12M @ $90M pre · $2.3M soft-circled</p>
+                <p className="text-emerald-100/90 text-lg">10 slides · $1.5M Pre-Seed · Oversubscribed</p>
               </a>
-              <a href="https://wa.me/50672204316?text=Found%20the%20easter%20egg!%20Let's%20talk%20deck%20+%20term%20sheet"
+              <a href="https://wa.me/50672204316?text=Found%20the%20easter%20egg!%20Let's%20talk%20Pre-Seed"
                 className="group relative bg-gradient-to-br from-purple-600/90 to-pink-600/90 hover:from-purple-500 hover:to-pink-500 rounded-2xl p-8 text-center transition-all duration-500 transform hover:scale-105 hover:shadow-2xl border-2 border-white/20">
                 <div className="text-6xl mb-4">💬</div>
                 <h3 className="font-black text-white text-2xl mb-3">Talk Now</h3>
-                <p className="text-purple-100/90 text-lg">WhatsApp → 5 min call · Deck + term sheet ready</p>
+                <p className="text-purple-100/90 text-lg">WhatsApp → 5 min call · Closing Jan 31</p>
               </a>
             </div>
             <div className="text-center">
