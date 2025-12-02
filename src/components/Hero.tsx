@@ -49,7 +49,21 @@ export default function Hero() {
   }, []);
 
   // EASTER EGG — using your hook (now works perfectly)
-  const vultureRef = useEasterEgg(() => {
+const vultureRef = useEasterEgg<HTMLImageElement>(() => {
+  console.log('EASTER EGG TRIGGERED: vulture');
+  if (typeof window !== 'undefined') {
+    window.gtag?.('event', 'easter_egg', {
+      event_category: 'investor_engagement',
+      event_label: 'vulture_trigger',
+      value: 1,
+    });
+    (window as any).analytics?.track?.('Easter Egg Clicked', {
+      method: 'vulture',
+      timestamp: new Date().toISOString(),
+    });
+  }
+  setShowEasterEgg(true);
+});
     console.log('EASTER EGG TRIGGERED: vulture');
     if (typeof window !== 'undefined') {
       window.gtag?.('event', 'easter_egg', {
