@@ -15,13 +15,11 @@ export default function Hero() {
   const [showEasterEgg, setShowEasterEgg] = useState(false);
   const [isAltPressed, setIsAltPressed] = useState(false);
 
-  // Language detection
   useEffect(() => {
     const browserLang = navigator.language || navigator.languages[0] || 'en';
     setLang(browserLang.startsWith('es') ? 'es' : 'en');
   }, []);
 
-  // Waitlist counter
   useEffect(() => {
     const fetchCount = async () => {
       try {
@@ -35,7 +33,6 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
-  // Alt key visual feedback + easter egg
   useEffect(() => {
     const down = (e: KeyboardEvent) => e.altKey && setIsAltPressed(true);
     const up = () => setIsAltPressed(false);
@@ -118,9 +115,7 @@ export default function Hero() {
             {bullets.map((bullet, i) => (
               <p
                 key={i}
-                className={`font-medium ${
-                  i >= 2 ? 'text-emerald-600 font-bold text-xl md:text-2xl' : 'text-gray-800'
-                }`}
+                className={`font-medium ${i >= 2 ? 'text-emerald-600 font-bold text-xl md:text-2xl' : 'text-gray-800'}`}
               >
                 • {bullet}
               </p>
@@ -136,13 +131,71 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Rest of your existing code (tally form, sources, easter egg modal, etc.) stays exactly the same */}
-          {/* ... */}
+          <div className="mt-10">
+            <a href="https://qredivo.com" className="text-3xl md:text-4xl font-bold text-blue-600 underline hover:text-blue-800 transition">
+              qredivo.com
+            </a>
+          </div>
+
+          <div className="mt-16 max-w-xl mx-auto">
+            <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="Eagle" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `(function(t,a,l,y){t.Tally=function(){t.Tally.q=t.Tally.q||[];t.Tally.q.push(arguments)};t.Tally.q=t.Tally.q||[];var s=a.createElement(l);s.src="https://tally.so/widgets/embed.js";s.async=1;var f=a.getElementsByTagName(l)[0];f.parentNode.insertBefore(s,f)})(window,document,"script");`,
+              }}
+            />
+          </div>
+
+          <div className="mt-12 space-y-4">
+            <p className="text-xs text-gray-400">
+              Sources: SAT CFDI volume (2025), BBVA Research ENIF 2025, Banxico remittances
+            </p>
+            <p className="text-xs text-gray-500 bg-gradient-to-r from-red-500/10 to-pink-500/10 border border-red-500/20 rounded-lg p-3 font-mono">
+              Investors: Hold <kbd className="bg-black/20 px-2 py-1 rounded">Option/Alt</kbd> + click vulture
+              <span className="ml-2">or long-press 500ms on mobile</span>
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Easter egg modal stays unchanged */}
-      {showEasterEgg && (/* your existing modal */)}
+      {/* EASTER EGG MODAL — fully restored */}
+      {showEasterEgg && (
+        <div className="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center z-50 p-4">
+          <div className="bg-gradient-to-br from-emerald-900/95 via-gray-900/95 to-red-900/90 rounded-3xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto border-2 border-emerald-500/50 shadow-2xl">
+            <div className="flex justify-between items-center mb-8">
+              <div className="flex items-center gap-4">
+                <div className="text-5xl animate-bounce">Eagle</div>
+                <div>
+                  <h2 className="text-4xl font-black text-white">You Found It!</h2>
+                  <p className="text-emerald-400 text-lg font-semibold">Smart investor move</p>
+                </div>
+              </div>
+              <button onClick={() => setShowEasterEgg(false)} className="text-gray-400 hover:text-white text-3xl font-bold p-2 rounded-full hover:bg-gray-800/50 transition-all">
+                ×
+              </button>
+            </div>
+            <div className="grid lg:grid-cols-2 gap-8 mb-8">
+              <a href="https://1drv.ms/p/c/526101ef0fd80b4a/Ec7oGbuav-5HjuQzuOu-YjUBp_ioXGHIGVdwxb5maxgkSg?e=cqsLWn" target="_blank" rel="noopener noreferrer"
+                className="group relative bg-gradient-to-br from-emerald-600/90 to-blue-700/90 hover:from-emerald-500 hover:to-blue-600 rounded-2xl p-8 text-center transition-all duration-500 transform hover:scale-105 hover:shadow-2xl border-2 border-white/20">
+                <div className="text-6xl mb-4">Chart Increasing</div>
+                <h3 className="font-black text-white text-2xl mb-3">Pitch Deck</h3>
+                <p className="text-emerald-100/90 text-lg">10 slides · $1.5M Pre-Seed · Oversubscribed</p>
+              </a>
+              <a href="https://wa.me/50672204316?text=Found%20the%20easter%20egg!%20Let's%20talk%20Pre-Seed"
+                className="group relative bg-gradient-to-br from-purple-600/90 to-pink-600/90 hover:from-purple-500 hover:to-pink-500 rounded-2xl p-8 text-center transition-all duration-500 transform hover:scale-105 hover:shadow-2xl border-2 border-white/20">
+                <div className="text-6xl mb-4">Speech Bubble</div>
+                <h3 className="font-black text-white text-2xl mb-3">Talk Now</h3>
+                <p className="text-purple-100/90 text-lg">WhatsApp → 5 min call · Closing Jan 31</p>
+              </a>
+            </div>
+            <div className="text-center">
+              <p className="text-sm text-gray-400 bg-black/30 rounded-xl p-4 font-mono">
+                P.S. You just joined the top 0.01% who found this Eagle
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
