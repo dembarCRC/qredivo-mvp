@@ -56,7 +56,7 @@ export default function Footer() {
           <div className="mt-4 text-xs text-gray-500 bg-gray-800/50 py-2 px-4 rounded-full inline-block">
             <span className="text-emerald-400 font-bold">MVP LIVE:</span> +147 waitlist in 72h · 8 active bank conversations
             <span className="mx-2 text-gray-600">|</span>
-            <span className="text-blue-400 font-bold">GOAL:</span> 2026: 150k users / $2M ARR (Series A Ready)
+            <span className="text-blue-400 font-bold">GOAL:</span> 2026: 150k users / $2M ARR (Mexico + LatAm)
           </div>
         </div>
       </div>
