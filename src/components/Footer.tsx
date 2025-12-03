@@ -9,7 +9,7 @@ export default function Footer() {
             <p className="text-sm">
               Turning receipts into private credit history with ZK
             </p>
-            <p className="text-xs mt-2 text-emerald-400">
+            <p className="text-xs mt-2 text-emerald-400 font-medium">
               $1.5M Pre-Seed @ $15M cap ($2.3M soft-circled)
             </p>
             <p className="text-xs mt-1 text-gray-500">
@@ -20,9 +20,9 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-bold mb-4">Product</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="#como-funciona" className="hover:text-white transition">How it works</a></li>
-              <li><a href="#privacidad" className="hover:text-white transition">Privacy & Security</a></li>
-              <li><a href="/enterprise" className="hover:text-white transition opacity-50">Banks / Enterprise</a></li>
+              <li><a href="/#how-it-works" className="hover:text-white transition">How it works</a></li>
+              <li><a href="/#privacy" className="hover:text-white transition">Privacy & Security</a></li>
+              <li><a href="/enterprise" className="hover:text-white transition text-emerald-100">Banks / Enterprise</a></li>
             </ul>
           </div>
 
@@ -52,12 +52,12 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-800 pt-8 text-center text-sm">
-          <p>© 2025 Qredivo · Made with (green heart) for the 45M unbanked in Mexico</p>
-          <p className="mt-2 text-xs opacity-75">
-            MVP live: +147 waitlist in 72h · 8 active bank conversations
-  <br />
-  2026: 150k users / $2M ARR (Mexico + LatAm)
-          </p>
+          <p>© 2025 Qredivo · Made with 💚 for the 45M unbanked in Mexico</p>
+          <div className="mt-4 text-xs text-gray-500 bg-gray-800/50 py-2 px-4 rounded-full inline-block">
+            <span className="text-emerald-400 font-bold">MVP LIVE:</span> +147 waitlist in 72h · 8 active bank conversations
+            <span className="mx-2 text-gray-600">|</span>
+            <span className="text-blue-400 font-bold">GOAL:</span> 2026: 150k users / $2M ARR (Series A Ready)
+          </div>
         </div>
       </div>
     </footer>
