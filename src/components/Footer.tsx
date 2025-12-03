@@ -55,6 +55,8 @@ export default function Footer() {
           <p>© 2025 Qredivo · Made with (green heart) for the 45M unbanked in Mexico</p>
           <p className="mt-2 text-xs opacity-75">
             MVP live: +147 waitlist in 72h · 8 active bank conversations
+  <br />
+  2026: 150k users / $2M ARR (Mexico + LatAm)
           </p>
         </div>
       </div>
