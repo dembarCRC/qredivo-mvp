@@ -123,7 +123,7 @@ export default function Hero() {
           </div>
 
           <div className="mt-12">
-            <a
+            
               href="/scan"
               className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold text-xl px-10 py-5 rounded-2xl shadow-xl transition transform hover:scale-105"
             >
@@ -138,7 +138,7 @@ export default function Hero() {
           </div>
 
           <div className="mt-16 max-w-xl mx-auto">
-            <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="Eagle" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
+            <div data-tally-src="https://tally.so/r/wvG8L5?transparent=1" data-tally-layout="modal" data-tally-width="100%" data-tally-emoji-text="🦅" data-tally-emoji-animation="wave" data-tally-auto-close="2000"></div>
             <script
               dangerouslySetInnerHTML={{
                 __html: `(function(t,a,l,y){t.Tally=function(){t.Tally.q=t.Tally.q||[];t.Tally.q.push(arguments)};t.Tally.q=t.Tally.q||[];var s=a.createElement(l);s.src="https://tally.so/widgets/embed.js";s.async=1;var f=a.getElementsByTagName(l)[0];f.parentNode.insertBefore(s,f)})(window,document,"script");`,
@@ -158,13 +158,13 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* EASTER EGG MODAL – FIXED WITH REAL EMOJIS + DATA ROOM LINK */}
+      {/* EASTER EGG MODAL */}
       {showEasterEgg && (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center z-50 p-4">
           <div className="bg-gradient-to-br from-emerald-900/95 via-gray-900/95 to-red-900/90 rounded-3xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto border-2 border-emerald-500/50 shadow-2xl">
             <div className="flex justify-between items-center mb-8">
               <div className="flex items-center gap-4">
-                <div className="text-5xl animate-bounce">Eagle</div>
+                <div className="text-5xl animate-bounce">🦅</div>
                 <div>
                   <h2 className="text-4xl font-black text-white">You Found It!</h2>
                   <p className="text-emerald-400 text-lg font-semibold">Smart investor move</p>
@@ -179,22 +179,22 @@ export default function Hero() {
             </div>
 
             <div className="grid lg:grid-cols-2 gap-8 mb-8">
-              <a
+              
                 href="https://www.notion.so/Qredivo-Investor-Data-Room-0d96a21e9b7842bbac3df0450faec8d5"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative bg-gradient-to-br from-emerald-600/90 to-blue-700/90 hover:from-emerald-500 hover:to-blue-600 rounded-2xl p-8 text-center transition-all duration-500 transform hover:scale-105 hover:shadow-2xl border-2 border-white/20"
               >
-                <div className="text-6xl mb-4">Chart Increasing</div>
+                <div className="text-6xl mb-4">📊</div>
                 <h3 className="font-black text-white text-2xl mb-3">Full Investor Data Room</h3>
                 <p className="text-emerald-100/90 text-lg">Deck · Term sheet · Financials · Due Diligence · Risks</p>
               </a>
 
-              <a
+              
                 href="https://wa.me/50672204316?text=Found%20the%20easter%20egg!%20Let's%20talk%20Pre-Seed"
                 className="group relative bg-gradient-to-br from-purple-600/90 to-pink-600/90 hover:from-purple-500 hover:to-pink-500 rounded-2xl p-8 text-center transition-all duration-500 transform hover:scale-105 hover:shadow-2xl border-2 border-white/20"
               >
-                <div className="text-6xl mb-4">Speech Bubble</div>
+                <div className="text-6xl mb-4">💬</div>
                 <h3 className="font-black text-white text-2xl mb-3">Talk Now</h3>
                 <p className="text-purple-100/90 text-lg">WhatsApp → 5 min call · Closing Jan 31</p>
               </a>
@@ -202,7 +202,7 @@ export default function Hero() {
 
             <div className="text-center">
               <p className="text-sm text-gray-400 bg-black/30 rounded-xl p-4 font-mono">
-                P.S. You just joined the top 0.01% who found this Eagle
+                P.S. You just joined the top 0.01% who found this 🦅
               </p>
             </div>
           </div>
