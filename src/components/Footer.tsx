@@ -9,9 +9,6 @@ export default function Footer() {
             <p className="text-sm">
               Turning receipts into private credit history with ZK
             </p>
-            <p className="text-xs mt-2 text-emerald-400 font-medium">
-              $1.5M Pre-Seed @ $15M cap ($2.3M soft-circled)
-            </p>
             <p className="text-xs mt-1 text-gray-500">
               Lenders pay us $0.8-$4 per verification
             </p>
