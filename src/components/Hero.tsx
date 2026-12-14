@@ -56,9 +56,6 @@ export default function Hero() {
       tagline: "Global Tax Infrastructure Leverage",
       bullets: [
         "Turning everyday tax receipts into private credit history",
-        "Mexico launch: February 2026",
-        "Raising $1.5M Pre-Seed | $15M Cap",
-        "Round Oversubscribed ($2.3M interest) — closing Jan 31",
         "First 10 investors → guaranteed pro-rata in Series A",
         `MVP live — +${count.toLocaleString()} joined in <72h`,
       ],
@@ -69,9 +66,6 @@ export default function Hero() {
       tagline: "Aprovechamiento global de infraestructura fiscal",
       bullets: [
         "Convirtiendo recibos fiscales diarios en historial crediticio privado",
-        "Lanzamiento México: Febrero 2026",
-        "Levantando $1.5M Pre-Seed | $15M Cap",
-        "Ronda sobresuscrita ($2.3M interés) — cierra Ene 31",
         "Primeros 10 inversionistas → pro-rata garantizado en Serie A",
         `MVP vivo — +${count.toLocaleString()} personas en <72h`,
       ],
