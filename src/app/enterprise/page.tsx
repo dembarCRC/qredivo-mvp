@@ -11,26 +11,6 @@ export default function EnterprisePage() {
         </div>
       </section>
 
-      {/* Enterprise signal */}
-      <section className="py-12 px-6 bg-emerald-50">
-        <div className="max-w-5xl mx-auto text-center">
-          <p className="text-xl md:text-2xl text-gray-800 leading-relaxed">
-            Actualmente en conversaciones avanzadas con <strong>8 bancos y fintechs</strong> líderes en México para integración Q1 2026.
-          </p>
-        </div>
-      </section>
-
-      {/* Round status - UPDATED TO MATCH STRATEGY */}
-      <section className="py-8 px-6 bg-white border-b border-gray-200">
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-block bg-emerald-100 border border-emerald-200 rounded-full px-6 py-2">
-            <p className="text-lg text-emerald-800 font-medium">
-              Levantando <strong>$1.5M Pre-Seed | $15M Cap</strong> (Sobresuscrito) · Cierre 31 de enero
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* One-liner */}
       <section className="py-12 px-6 bg-emerald-600 text-white">
         <div className="max-w-5xl mx-auto text-center">
