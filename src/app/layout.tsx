@@ -3,7 +3,7 @@ import I18nextProviderWrapper from '../components/I18nextProvider';
 
 export const metadata = {
   title: 'QREDIVO: Beat the vulture!',
-  description: 'Turning everyday tax receipts into private credit history with ZK proofs. Mexico Feb 2026. $12M Seed @ $90M pre.',
+  description: 'Turning everyday tax receipts into private credit history with ZK proofs.',
 };
 
 export default function RootLayout({ 
